@@ -1,5 +1,15 @@
-/* The preview site's stylesheet: the Kiiz design tokens, the same as
-   kiiz.cloud's and the console's, so components look here as they do there. */
+/*
+ * The Kiiz design tokens, and the preview site's stylesheet.
+ *
+ * This file is the one source of the tokens. `mise run build` turns its
+ * :root, .dark, @theme inline and @utility blocks into the `theme` registry
+ * item (scripts/theme.ts), which apps install with `shadcn add @kiiz/theme`.
+ * Write those blocks the way the shadcn CLI writes them into an app:
+ * colours in :root and .dark, everything Tailwind reads in `@theme inline`,
+ * keyframes inside it, utilities flat (no nested at-rules). The build stops
+ * on anything it can't install. The rest (@import, @source, @custom-variant,
+ * @layer) is the preview site's own and doesn't ship.
+ */
 @import "tailwindcss" source(none);
 @source "../src";
 @source "../registry";
@@ -12,9 +22,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Kiiz design tokens. Semantic colours use shadcn's names exactly, as in
- * the console. Light is "Войлок" (felt) in :root, dark is "Чернила" (ink)
- * under .dark, which Tailwind's `dark:` variant follows too.
+ * Semantic colours use shadcn's names exactly, as in the console. Light is
+ * "Войлок" (felt) in :root, dark is "Чернила" (ink) under .dark, which
+ * Tailwind's `dark:` variant follows too.
  */
 :root {
   color-scheme: light;
@@ -96,7 +106,7 @@
 }
 
 /* The tokens as Tailwind colours: bg-background, text-muted-foreground, … */
-@theme {
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -129,7 +139,7 @@
   --color-link: var(--link);
   --color-surface-strong: var(--surface-strong);
 
-  /* Only the palette's reds, not Tailwind's. */
+  /* Only the palette's reds, not Tailwind's: the reset comes before them. */
   --color-red-*: initial;
   --color-felt-50: var(--felt-50);
   --color-felt-100: var(--felt-100);
@@ -179,11 +189,30 @@
   --text-code--line-height: 1.25rem;
 }
 
+/* Radii, shadows and fonts: Tailwind's own names. Spacing is Tailwind's own
+   0.25rem (4px at the default root). */
+@theme inline {
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: var(--radius); /* 0.625rem */
+  --radius-xl: 0.875rem;
+  --radius-icon: 22%;
+
+  --shadow-sm: 0 1px 2px rgba(34, 34, 34, 0.08);
+  --shadow-md: 0 8px 24px -8px rgba(34, 34, 34, 0.18);
+
+  /* "Inter Variable" and "JetBrains Mono Variable" are the Fontsource faces,
+     "Inter" and "JetBrains Mono" the ones the console loads; the rest is the
+     stack from tokens.json. The app loads the font files itself. */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
 /*
  * Kiiz feedback (Spinner, Loader, DeployProgress): one curl of the horn, one
  * motion. Every animation below shares these four timings.
  */
-@theme static {
+@theme inline {
   --kz-turn: 1.2s; /* one turn of the curl: Spinner, the current step */
   --kz-draw: 1.8s; /* the horn's drawing cycle in Loader */
   --kz-ease: cubic-bezier(0.6, 0, 0.3, 1); /* the shared curve */
@@ -191,9 +220,12 @@
 }
 
 /* The motion as animate-kz-* utilities. */
-@theme {
+@theme inline {
   --animate-kz-appear: kz-appear 150ms var(--kz-delay) both;
   --animate-kz-spin: kz-spin var(--kz-turn) linear infinite;
+  /* Spinner's default: wait, fade in, and turn from the start. */
+  --animate-kz-appear-spin:
+    kz-appear 150ms var(--kz-delay) both, kz-spin var(--kz-turn) linear infinite;
   --animate-kz-draw-1: kz-draw-1 var(--kz-draw) var(--kz-ease) infinite;
   --animate-kz-draw-2: kz-draw-2 var(--kz-draw) var(--kz-ease) infinite;
   --animate-kz-draw-a: kz-draw-a calc(var(--kz-draw) * 4 / 3) var(--kz-ease) infinite;
@@ -289,7 +321,9 @@
       opacity: 0;
     }
   }
-  /* DeployProgress's indeterminate bar: the roll unrolls and rolls back. */
+  /* DeployProgress's indeterminate bar: the roll unrolls and rolls back.
+     --v is registered as a number (@property) by deploy-progress.tsx, so it
+     animates and transitions. */
   @keyframes kz-bar-v {
     from {
       --v: 6;
@@ -300,56 +334,31 @@
   }
 }
 
-/* DeployProgress's bar value (0–100), registered as a number so it can
-   transition and animate. */
-@property --v {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 /* Round stroke ends and joins, as on every Kiiz ornament. */
 @utility stroke-round {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+/* DeployProgress's bar: the line drawn up to --v (0–100). */
+@utility kz-bar-fill {
+  stroke-dasharray: var(--v, 0) 100;
+}
+
 /* The felt roll at the end of DeployProgress's bar: a spiral with a constant
    pitch that loses its outer turns, turns and drops as --v grows; its outer
    end always sits on the end of the line, and at 100% no roll is left. The
-   transform needs sqrt(), so browsers without it show the line alone. */
+   transform needs sqrt(): DeployProgress shows the roll only where it's
+   supported (supports-[scale:sqrt(4)]), and the line alone elsewhere. */
 @utility kz-bar-roll {
-  display: none;
-
-  @supports (scale: sqrt(4)) {
-    display: inline;
-    --u: sqrt(calc(1 - var(--v, 0) / 100));
-    stroke-dasharray: calc(100 - var(--v, 0)) 100;
-    /* px here are the bar's viewBox units: they scale with the SVG. */
-    transform: translate(calc(2px + var(--v, 0) * 1.56px), calc(20px - 8.4px * var(--u)))
-      rotate(calc(90deg - 720deg * var(--u)));
-  }
+  --u: sqrt(calc(1 - var(--v, 0) / 100));
+  stroke-dasharray: calc(100 - var(--v, 0)) 100;
+  /* px here are the bar's viewBox units: they scale with the SVG. */
+  transform: translate(calc(2px + var(--v, 0) * 1.56px), calc(20px - 8.4px * var(--u)))
+    rotate(calc(90deg - 720deg * var(--u)));
 }
 
-/* Radii, shadows and fonts: Tailwind's own names, always emitted as CSS
-   variables (static), so plain CSS can use them as before. Spacing is
-   Tailwind's own 0.25rem (4px at the default root). */
-@theme static {
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: var(--radius); /* 0.625rem */
-  --radius-xl: 0.875rem;
-  --radius-icon: 22%;
-
-  --shadow-sm: 0 1px 2px rgba(34, 34, 34, 0.08);
-  --shadow-md: 0 8px 24px -8px rgba(34, 34, 34, 0.18);
-
-  /* "Inter Variable" and "JetBrains Mono Variable" are the self-hosted
-     Fontsource faces; the rest is the stack from tokens.json. */
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-}
-
+/* The preview site's page, not part of the theme. */
 @layer base {
   body {
     @apply min-h-svh bg-background text-foreground;

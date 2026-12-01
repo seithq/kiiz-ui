@@ -34,9 +34,16 @@ Before finishing a change, `mise run check` and `mise run build` must pass.
   first one with a real install. The paths are set in tsconfig.json,
   tsconfig.app.json and vite.config.ts: change them together.
 - Components use the Kiiz tokens (shadcn's semantic names plus `brand`,
-  `link`, the felt/taupe/red/ink palette and the `text-h1`… type styles), the
-  same as `src/index.css`. Keep `src/index.css` in step with the console's and
-  kiiz.cloud's.
+  `link`, the felt/taupe/red/ink palette and the `text-h1`… type styles) and
+  list `@kiiz/theme` in `registryDependencies`. The tokens live in one place,
+  `src/index.css`: the build makes the `theme` item from it
+  (`scripts/theme.ts`), and the console and kiiz.cloud install them from the
+  registry rather than keeping copies. Change a token here, never in an app.
+  Keep those blocks in the shapes the README's "Changing the tokens" gives;
+  the build stops on anything the CLI can't install cleanly.
+- Accessible names come from props, with Russian defaults; components import
+  nothing from an app (no i18n), and each name is one whole sentence the app
+  can replace.
 - Every item gets a demo in `src/App.tsx`.
 - `public/r` is built, never committed.
 - Versions are pinned in mise.toml (Node.js, pnpm) and the pnpm catalog
