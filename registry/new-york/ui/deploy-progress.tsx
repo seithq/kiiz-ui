@@ -32,7 +32,7 @@ type BarProps = SvgProps & {
 }
 
 /*
- * The bar's value, 0–100, registered as a number so it can transition and
+ * The bar's value, 0–100, registered as a number so it can ease and
  * animate: the CSS `@property --v`, which the shadcn CLI can't install into a
  * stylesheet without writing it again on every add. Registering it twice
  * throws, as on a hot reload: then it's there already.
@@ -57,8 +57,8 @@ const REM_PER_UNIT = 9 / 132
 /**
  * Progress of anything longer than 10 seconds or made of steps: a deploy,
  * a migration, a backup. `steps` gives each step a curl and turns the
- * current one; `bar` shows the overall progress, for table rows, cards and
- * toasts. Put the current step's name and the time so far next to it.
+ * current one; `bar` shows the overall progress, for rows in a list, cards
+ * and toasts. Put the current step's name and the time so far next to it.
  */
 function DeployProgress(props: StepsProps | BarProps) {
   return props.variant === "bar" ? (
@@ -177,7 +177,7 @@ function DeployProgressBar({
     >
       <path className="stroke-surface-strong" d="M2 20 H158" />
       <path className="kz-bar-fill" pathLength={100} d="M2 20 H158" />
-      {/* The roll's transform needs CSS sqrt(): without it, the line alone. */}
+      {/* Placing the roll needs CSS sqrt(): without it, the line alone. */}
       <path
         className="hidden kz-bar-roll supports-[scale:sqrt(4)]:inline"
         pathLength={100}
