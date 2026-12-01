@@ -27,10 +27,11 @@ The components use the Kiiz design tokens (colours, type styles, radii, the
 `kz-*` motion), and each one brings `@kiiz/theme`, which writes them into the
 app's stylesheet (`tailwind.css` in components.json): the colours in `:root`
 and `.dark`, the rest in `@theme inline`, the keyframes and the `kz-bar-*` and
-`stroke-round` utilities. The app keeps no copy of its own: a later `add`
-overwrites the tokens with the registry's, and changes nothing if they're
-the same. Run the app's formatter afterwards; the CLI's indentation is its
-own. The theme doesn't load fonts (the app loads Inter and JetBrains Mono)
+`stroke-round` utilities. The app keeps no copy of its own. Adding a
+component writes only the tokens the stylesheet lacks; to take a changed
+token, run `shadcn add @kiiz/theme`, which overwrites them with the
+registry's. Either changes nothing when they're already the same. Run the
+app's formatter afterwards; the CLI's indentation is its own. The theme doesn't load fonts (the app loads Inter and JetBrains Mono)
 or style the page (`body`, `@layer base`).
 
 Every component brings `@kiiz/utils`, which is the app's `lib/utils.ts`. If
