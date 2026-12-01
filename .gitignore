@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules
+dist
+
+# Logs
+*.log
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+
+# Agents
+.codex/
+.agents/*
+!.agents/skills
+.claude/*
+!.claude/settings.json
+!.claude/skills
+!.claude/rules
+!.claude/agents
+
+# Local tool config and environment files
+mise.local.toml
+.env*
+
+# The registry's JSON, built by `shadcn build` in CI
+/public/r

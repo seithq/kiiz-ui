@@ -1,0 +1,14 @@
+# The same Vite+ pins and build allowances as kiiz.cloud.
+allowBuilds:
+  esbuild: true
+  workerd: false
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
+  vite-plus: 1.4.0
+overrides:
+  vite@*: "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"

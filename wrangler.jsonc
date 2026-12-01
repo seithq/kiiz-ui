@@ -1,0 +1,9 @@
+{
+  // Cloudflare Pages project config, the same setup as kiiz.cloud. Served at
+  // https://ui.kiiz.cloud (custom domain) and the project's *.pages.dev address.
+  "name": "kiiz-ui",
+  "compatibility_date": "2026-11-04",
+  // `shadcn build` writes the registry to public/r, and `vp build` copies it
+  // with the preview site into ./dist
+  "pages_build_output_dir": "dist"
+}

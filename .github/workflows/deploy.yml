@@ -1,0 +1,59 @@
+name: Deploy
+
+# Deploys to Cloudflare Pages (project kiiz-ui, served at https://ui.kiiz.cloud):
+# production on every push to main. A manual run can only redeploy main.
+# Pull requests are checked by check.yml and never deployed.
+#
+# One-time setup:
+#   1. Create the Pages project once (locally, after `wrangler login`):
+#        pnpm exec wrangler pages project create kiiz-ui --production-branch=main
+#   2. Add ui.kiiz.cloud as the project's custom domain (Pages → kiiz-ui →
+#      Custom domains).
+#   3. Add two GitHub repo secrets (Settings → Secrets and variables → Actions):
+#        CLOUDFLARE_API_TOKEN   – token with the "Cloudflare Pages: Edit" permission
+#        CLOUDFLARE_ACCOUNT_ID  – your Cloudflare account id
+# Project name + output dir (dist) come from wrangler.jsonc.
+# Node.js and pnpm versions come from mise.toml.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One production deploy at a time; a newer push to main cancels a deploy that
+# is still running.
+concurrency:
+  group: pages-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@v5.2.10
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Format, lint & type-check
+        run: pnpm exec vp check
+
+      # shadcn build writes the registry to public/r; vp build copies it into
+      # dist/r with the preview site.
+      - name: Build
+        run: pnpm run build
+
+      - name: Deploy to Cloudflare Pages
+        run: pnpm exec wrangler pages deploy --branch="${BRANCH}"
+        env:
+          BRANCH: ${{ github.ref_name }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

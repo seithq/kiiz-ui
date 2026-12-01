@@ -1,0 +1,35 @@
+name: Check
+
+# Checks every pull request: format, lint, type-check, then build the registry
+# and the preview site. Nothing is deployed from here; deploy.yml deploys main
+# after a merge. Node.js and pnpm versions come from mise.toml.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its previous check run.
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@v5.2.10
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Format, lint & type-check
+        run: pnpm exec vp check
+
+      - name: Build
+        run: pnpm run build

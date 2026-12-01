@@ -1,0 +1,10 @@
+{
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": ["Bash(gh *)", "Bash(git *)", "Bash(mise *)", "Bash(pnpm *)", "Bash(vp *)"],
+    "ask": ["Bash(*wrangler*)", "Bash(*run deploy*)"],
+    "deny": ["Read(**/.env*)", "Edit(**/.env*)", "Bash(cat .env*)"]
+  }
+}

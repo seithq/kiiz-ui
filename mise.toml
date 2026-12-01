@@ -1,0 +1,30 @@
+[tools]
+# The same pins as the console (seithq/kiiz), which installs from this registry.
+# Node 26 is the active LTS.
+node = "26.13.1"
+pnpm = "12.21.0"
+
+[tasks.packages]
+description = "Install pnpm dependencies"
+run = "pnpm install"
+
+[tasks.dev]
+description = "Run the preview site with Vite"
+run = "pnpm run dev"
+
+[tasks.build]
+description = "Build the registry into public/r, then the preview site with it into dist"
+run = "pnpm run build"
+
+[tasks.check]
+description = "Format check, lint and type-check with Vite+"
+run = "pnpm exec vp check"
+
+[tasks.fmt]
+description = "Format and apply lint fixes"
+run = "pnpm exec vp check --fix"
+
+[tasks.preview]
+description = "Serve dist, to try the registry with shadcn add before a deploy"
+depends = ["build"]
+run = "pnpm exec vp preview"
