@@ -17,15 +17,60 @@
       ]
     },
     {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "The Kiiz design tokens: palette, light and dark colours, type styles, radii, shadows, fonts, and the kz-* motion of Spinner, Loader and DeployProgress. Its cssVars and css are built from src/index.css."
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
       "description": "Button and buttonVariants, in the Kiiz colours.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
-      "registryDependencies": ["@kiiz/utils"],
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
       "files": [
         {
           "path": "registry/new-york/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "One curl of the horn, turning: a short wait of unknown length. Takes a button's colour inside one.",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Loader",
+      "description": "The curls drawing themselves into the horn or the cloud of the mark: a section's or the app's first load.",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "deploy-progress",
+      "type": "registry:ui",
+      "title": "Deploy progress",
+      "description": "Progress of a long process: a curl per step, or a bar that unrolls like felt.",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/deploy-progress.tsx",
           "type": "registry:ui"
         }
       ]

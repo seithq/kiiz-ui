@@ -23,18 +23,31 @@ Then add components by name:
 pnpm dlx shadcn@latest add @kiiz/button
 ```
 
-The components use the Kiiz design tokens (colours, type styles, radii). The
-app's stylesheet needs them, as the console's and kiiz.cloud's have;
-[src/index.css](src/index.css) is the reference.
+The components use the Kiiz design tokens (colours, type styles, radii, the
+`kz-*` motion), and each one brings `@kiiz/theme`, which writes them into the
+app's stylesheet (`tailwind.css` in components.json): the colours in `:root`
+and `.dark`, the rest in `@theme inline`, the keyframes and the `kz-bar-*` and
+`stroke-round` utilities. The app keeps no copy of its own: a later `add`
+overwrites the tokens with the registry's, and changes nothing if they're
+the same. Run the app's formatter afterwards; the CLI's indentation is its
+own. The theme doesn't load fonts (the app loads Inter and JetBrains Mono)
+or style the page (`body`, `@layer base`).
 
 Every component brings `@kiiz/utils`, which is the app's `lib/utils.ts`. If
 the app's file differs, the CLI asks before overwriting it (the default is
 no). Keep that file to `cn()` alone, so taking the Kiiz one loses nothing.
 
-| Item     | What it is                                                         |
-| -------- | ------------------------------------------------------------------ |
-| `utils`  | `cn()` that keeps the Kiiz type styles (`text-h1`) next to colours |
-| `button` | `Button` and `buttonVariants`                                      |
+Accessible names are props, in Russian by default; an app in another
+language passes its own sentences (`label`, `failedLabel`, `doneLabel`).
+
+| Item              | What it is                                                                 |
+| ----------------- | -------------------------------------------------------------------------- |
+| `utils`           | `cn()` that keeps the Kiiz type styles (`text-h1`) next to colours         |
+| `theme`           | The design tokens and the `kz-*` motion, written into the app's stylesheet |
+| `button`          | `Button` and `buttonVariants`                                              |
+| `spinner`         | `Spinner`: a short wait; in a button, the button's colour                  |
+| `loader`          | `Loader`: a section's or the app's first load, the horn or the cloud       |
+| `deploy-progress` | `DeployProgress`: a long process, as steps or a bar                        |
 
 ## Getting started
 
@@ -54,6 +67,8 @@ mise run build      # the registry into public/r, then the site into dist
 registry.json                 the registry: one item per component
 registry/new-york/ui/         components (registry:ui)
 registry/new-york/lib/        utils (registry:lib), "@/lib/*" in this repo
+src/index.css                 the design tokens (the theme item) and the preview's stylesheet
+scripts/theme.ts              builds the theme item from src/index.css, after shadcn build
 src/                          the preview site: App.tsx demos each item
 public/                       icons and 404.html; public/r is built, not committed
 wrangler.jsonc                the Cloudflare Pages project
@@ -67,11 +82,25 @@ wrangler.jsonc                the Cloudflare Pages project
    import `cn` from the `cn` npm package: change that to `@/lib/utils`, and
    remove `cn` from package.json if nothing else uses it.
 2. Add an item to [registry.json](registry.json) with its files, its npm
-   `dependencies`, and `registryDependencies`: `@kiiz/<name>` for Kiiz items,
-   the bare name for stock shadcn ones.
+   `dependencies`, and `registryDependencies`: `@kiiz/<name>` for Kiiz items
+   (`@kiiz/theme` if it uses the tokens, as they all do), the bare name for
+   stock shadcn ones.
 3. Add a demo to [src/App.tsx](src/App.tsx) and a row to the table above.
 4. `mise run build`, then try it from another app against
    `mise run preview`, with `@kiiz` pointed at `http://localhost:4173/r/{name}.json`.
+
+## Changing the tokens
+
+Change [src/index.css](src/index.css): its `:root`, `.dark`, `@theme inline`
+and `@utility` blocks are the `theme` item, so the preview and the apps get
+the same tokens. Write them in the shapes the shadcn CLI can install and
+update in place: colours in `:root`/`.dark`, everything Tailwind reads in
+`@theme inline` (with the keyframes inside it), utilities flat. `@property`,
+a plain or `static` `@theme`, or an at-rule nested in a utility stop the
+build, since the CLI either can't write them or writes them again on every
+`add`. Gate a utility in the component instead (`supports-[…]:`), and
+register a custom property from the component (`CSS.registerProperty`, as
+`deploy-progress` does).
 
 ## Deploying
 
