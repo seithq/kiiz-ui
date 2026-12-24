@@ -1,14 +1,17 @@
 /*
  * The Kiiz design tokens, and the preview site's stylesheet.
  *
- * This file is the one source of the tokens. `mise run build` turns its
- * :root, .dark, @theme inline and @utility blocks into the `theme` registry
- * item (scripts/theme.ts), which apps install with `shadcn add @kiiz/theme`.
+ * This file is the single source of truth for Kiiz tokens ("Бирюза × Орнамент").
+ * `mise run build` turns its :root, .dark, @theme inline and @utility blocks
+ * into:
+ *   1. `public/r/theme.json` (for Tailwind / shadcn CLI consumers like Console)
+ *   2. `public/tokens.css` (standalone pure modern CSS tokens for kiiz.cloud)
+ *
  * Write those blocks the way the shadcn CLI writes them into an app:
  * colours in :root and .dark, everything Tailwind reads in `@theme inline`,
  * keyframes inside it, utilities flat (no nested at-rules). The build stops
  * on anything it can't install. The rest (@import, @source, @custom-variant,
- * @layer) is the preview site's own and doesn't ship.
+ * @layer) is the preview site's own and doesn't ship in theme.json.
  */
 @import "tailwindcss" source(none);
 @source "../src";
@@ -18,94 +21,139 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 /* Dark mode is the .dark class on <html>, which src/main.tsx sets from the
-   system theme. */
+   user toggle or system preference. */
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Semantic colours use shadcn's names exactly, as in the console. Light is
- * "Войлок" (felt) in :root, dark is "Чернила" (ink) under .dark, which
- * Tailwind's `dark:` variant follows too.
+ * Semantic colours (90 / 8 / 2 rule):
+ *   90% clean neutral (#ffffff / #0e1113 obsidian)
+ *    8% Kazakh turquoise (#0f766e light / #2dd4bf dark) for atmosphere & focus
+ *    2% ornament red (#c42e25 / #b3261e) for logo mark & primary landing pill
+ *
+ * Light is "Светлая" (crisp pure white) in :root, dark is "Обсидиан" (Rex-style
+ * neutral obsidian-slate with monochrome paper-white primary actions) under .dark.
  */
 :root {
   color-scheme: light;
 
-  /* Palette: raw brand colours, the same in both themes. */
-  --felt-50: #faf6ef;
-  --felt-100: #f4ede1;
-  --felt-200: #ebe0cc;
-  --felt-300: #dccbae;
-  --felt-400: #c4ae8a;
-  --taupe-300: #b8a792;
-  --taupe-500: #8c7860;
-  --taupe-600: #6b5849;
-  --red-100: #f6ded8;
-  --red-400: #e8705f;
-  --red-500: #e46250;
+  /* Raw brand palette — identical across both themes. */
+  --slate-50: #fafcfc;
+  --slate-100: #f4f8f8;
+  --slate-200: #e6efef;
+  --slate-300: #d1dfdf;
+  --slate-500: #5c7075;
+  --slate-600: #46585c;
+
+  --teal-50: #f0fbfa;
+  --teal-100: #d8f3f0;
+  --teal-200: #aee5df;
+  --teal-400: #2dd4bf;
+  --teal-600: #0f766e;
+  --teal-700: #115e59;
+  --teal-950: #0c1618;
+
+  --red-100: #fce8e6;
+  --red-300: #f4a59d;
+  --red-400: #e05246;
+  --red-500: #c42e25;
   --red-600: #b3261e;
   --red-700: #8e1f18;
-  --wine-300: #f08a8a;
-  --wine-700: #7a1a2e;
-  --ink-700: #3a3a3a;
-  --ink-800: #2c2c2c;
-  --ink-900: #222222;
 
-  /* Semantic colours, light theme. */
-  --background: #f4ede1;
-  --foreground: #222222;
-  --card: #faf6ef;
-  --card-foreground: #222222;
-  --popover: #faf6ef;
-  --popover-foreground: #222222;
-  --primary: #b3261e;
-  --primary-foreground: #faf6ef;
-  --secondary: #ebe0cc;
-  --secondary-foreground: #222222;
-  --muted: #ebe0cc;
-  --muted-foreground: #6b5849;
-  --accent: #ebe0cc;
-  --accent-foreground: #222222;
-  --destructive: #7a1a2e;
-  --destructive-foreground: #faf6ef;
-  --border: #dccbae;
-  --input: #8c7860;
-  --ring: #b3261e;
-  --brand: #b3261e;
-  --link: #b3261e;
-  --surface-strong: #dccbae;
+  --emerald-100: #e6f6ed;
+  --emerald-400: #34d399;
+  --emerald-700: #15803d;
 
-  /* radius-lg, shadcn's --radius. Sizes are rem, so they follow the root
-     font size. */
+  --amber-100: #fef3dc;
+  --amber-400: #fbbf24;
+  --amber-700: #9a5b00;
+
+  --wine-300: #fb7185;
+  --wine-700: #9f1239;
+
+  --ink-700: #252e33;
+  --ink-800: #151a1d;
+  --ink-900: #0e1113;
+
+  /* Semantic colours — Light ("Светлая"). */
+  --background: #ffffff;
+  --foreground: #111c1e;
+  --card: #ffffff;
+  --card-foreground: #111c1e;
+  --popover: #ffffff;
+  --popover-foreground: #111c1e;
+  --primary: #111c1e;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f8f8;
+  --secondary-foreground: #111c1e;
+  --muted: #f4f8f8;
+  --muted-foreground: #46585c;
+  --accent: #e6f7f5;
+  --accent-foreground: #111c1e;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #d9e4e4;
+  --input: #7c9095;
+  --ring: #0f766e;
+  --brand: #c42e25;
+  --brand-foreground: #ffffff;
+  --brand-ring: #f4a59d;
+  --turquoise: #0f766e;
+  --turquoise-soft: #e6f7f5;
+  --link: #0f766e;
+  --surface-strong: #e6efef;
+  --status-ready: #15803d;
+  --status-ready-bg: #e6f6ed;
+  --status-warning: #9a5b00;
+  --status-warning-bg: #fef3dc;
+  --status-error: #b3261e;
+  --status-error-bg: #fce8e6;
+  --contrast-band: #0c1618;
+
+  /* Non-colour tokens. */
   --radius: 0.625rem;
+  --hero-gradient: linear-gradient(135deg, #fafefe 0%, #def6f4 42%, #ade4df 86%);
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: #222222;
-  --foreground: #f4ede1;
-  --card: #2c2c2c;
-  --card-foreground: #f4ede1;
-  --popover: #2c2c2c;
-  --popover-foreground: #f4ede1;
-  --primary: #e46250;
-  --primary-foreground: #222222;
-  --secondary: #3a3a3a;
-  --secondary-foreground: #f4ede1;
-  --muted: #2c2c2c;
-  --muted-foreground: #b8a792;
-  --accent: #3a3a3a;
-  --accent-foreground: #f4ede1;
-  --destructive: #f08a8a;
-  --destructive-foreground: #222222;
-  --border: #3a3a3a;
-  --input: #8c7860;
-  --ring: #e8705f;
-  --brand: #e46250;
-  --link: #e8705f;
-  --surface-strong: #3a3a3a;
+  /* Semantic colours — Dark ("Обсидиан": Rex restraint, monochrome primary). */
+  --background: #0e1113;
+  --foreground: #f5f6f7;
+  --card: #151a1d;
+  --card-foreground: #f5f6f7;
+  --popover: #151a1d;
+  --popover-foreground: #f5f6f7;
+  --primary: #f5f6f7;
+  --primary-foreground: #0e1113;
+  --secondary: #1c2327;
+  --secondary-foreground: #f5f6f7;
+  --muted: #151a1d;
+  --muted-foreground: #8c9a9e;
+  --accent: #1c2327;
+  --accent-foreground: #f5f6f7;
+  --destructive: #fb7185;
+  --destructive-foreground: #0e1113;
+  --border: #252e33;
+  --input: #5c7075;
+  --ring: #2dd4bf;
+  --brand: #e05246;
+  --brand-foreground: #0e1113;
+  --brand-ring: #f4a59d;
+  --turquoise: #2dd4bf;
+  --turquoise-soft: rgba(45, 212, 191, 0.12);
+  --link: #2dd4bf;
+  --surface-strong: #1c2327;
+  --status-ready: #34d399;
+  --status-ready-bg: rgba(52, 211, 153, 0.14);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(251, 191, 36, 0.14);
+  --status-error: #fb7185;
+  --status-error-bg: rgba(251, 113, 133, 0.14);
+  --contrast-band: #0c1618;
 }
 
-/* The tokens as Tailwind colours: bg-background, text-muted-foreground, … */
+/* The tokens as Tailwind colours: bg-background, text-turquoise, text-status-ready, … */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -136,43 +184,69 @@
   --color-ring: var(--ring);
 
   --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-ring: var(--brand-ring);
+  --color-turquoise: var(--turquoise);
+  --color-turquoise-soft: var(--turquoise-soft);
   --color-link: var(--link);
   --color-surface-strong: var(--surface-strong);
+  --color-contrast-band: var(--contrast-band);
 
-  /* Only the palette's reds, not Tailwind's: the reset comes before them. */
+  --color-status-ready: var(--status-ready);
+  --color-status-ready-bg: var(--status-ready-bg);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-error: var(--status-error);
+  --color-status-error-bg: var(--status-error-bg);
+
+  /* Palette scales: Kiiz's own reds, teals, slates and obsidian inks. */
   --color-red-*: initial;
-  --color-felt-50: var(--felt-50);
-  --color-felt-100: var(--felt-100);
-  --color-felt-200: var(--felt-200);
-  --color-felt-300: var(--felt-300);
-  --color-felt-400: var(--felt-400);
-  --color-taupe-300: var(--taupe-300);
-  --color-taupe-500: var(--taupe-500);
-  --color-taupe-600: var(--taupe-600);
+  --color-teal-*: initial;
+  --color-slate-*: initial;
+  --color-slate-50: var(--slate-50);
+  --color-slate-100: var(--slate-100);
+  --color-slate-200: var(--slate-200);
+  --color-slate-300: var(--slate-300);
+  --color-slate-500: var(--slate-500);
+  --color-slate-600: var(--slate-600);
+  --color-teal-50: var(--teal-50);
+  --color-teal-100: var(--teal-100);
+  --color-teal-200: var(--teal-200);
+  --color-teal-400: var(--teal-400);
+  --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
+  --color-teal-950: var(--teal-950);
   --color-red-100: var(--red-100);
+  --color-red-300: var(--red-300);
   --color-red-400: var(--red-400);
   --color-red-500: var(--red-500);
   --color-red-600: var(--red-600);
   --color-red-700: var(--red-700);
+  --color-emerald-100: var(--emerald-100);
+  --color-emerald-400: var(--emerald-400);
+  --color-emerald-700: var(--emerald-700);
+  --color-amber-100: var(--amber-100);
+  --color-amber-400: var(--amber-400);
+  --color-amber-700: var(--amber-700);
   --color-wine-300: var(--wine-300);
   --color-wine-700: var(--wine-700);
   --color-ink-700: var(--ink-700);
   --color-ink-800: var(--ink-800);
   --color-ink-900: var(--ink-900);
 
-  /* Type styles, as the design system's tailwind.md gives them:
-     text-display, text-h1 … text-code. */
-  --text-display: 3rem;
-  --text-display--line-height: 3.25rem;
-  --text-display--font-weight: 600;
-  --text-display--letter-spacing: -0.02em;
+  /* Type styles: text-display, text-h1 … text-code. */
+  --text-display: 3.5rem;
+  --text-display--line-height: 3.75rem;
+  --text-display--font-weight: 500;
+  --text-display--letter-spacing: -0.035em;
   --text-h1: 1.875rem;
   --text-h1--line-height: 2.25rem;
   --text-h1--font-weight: 600;
-  --text-h1--letter-spacing: -0.01em;
+  --text-h1--letter-spacing: -0.015em;
   --text-h2: 1.5rem;
   --text-h2--line-height: 1.875rem;
   --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.01em;
   --text-h3: 1.125rem;
   --text-h3--line-height: 1.625rem;
   --text-h3--font-weight: 600;
@@ -189,21 +263,21 @@
   --text-code--line-height: 1.25rem;
 }
 
-/* Radii, shadows and fonts: Tailwind's own names. Spacing is Tailwind's own
-   0.25rem (4px at the default root). */
+/* Radii, shadows and fonts. */
 @theme inline {
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
-  --radius-lg: var(--radius); /* 0.625rem */
+  --radius-lg: var(--radius);
   --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
   --radius-icon: 22%;
 
-  --shadow-sm: 0 1px 2px rgba(34, 34, 34, 0.08);
-  --shadow-md: 0 8px 24px -8px rgba(34, 34, 34, 0.18);
+  --shadow-sm: 0 1px 2px rgba(17, 28, 30, 0.06);
+  --shadow-md: 0 8px 24px -8px rgba(17, 28, 30, 0.14);
+  --shadow-pill-brand: inset 0 0 0 1.5px var(--brand-ring);
 
-  /* "Inter Variable" and "JetBrains Mono Variable" are the Fontsource faces,
-     "Inter" and "JetBrains Mono" the ones the console loads; the rest is the
-     stack from tokens.json. The app loads the font files itself. */
+  --font-display: "Literata", Georgia, "Times New Roman", serif;
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -213,17 +287,16 @@
  * motion. Every animation below shares these four timings.
  */
 @theme inline {
-  --kz-turn: 1.2s; /* one turn of the curl: Spinner, the current step */
-  --kz-draw: 1.8s; /* the horn's drawing cycle in Loader */
-  --kz-ease: cubic-bezier(0.6, 0, 0.3, 1); /* the shared curve */
-  --kz-delay: 300ms; /* don't show an indicator before this */
+  --kz-turn: 1.2s;
+  --kz-draw: 1.8s;
+  --kz-ease: cubic-bezier(0.6, 0, 0.3, 1);
+  --kz-delay: 300ms;
 }
 
 /* The motion as animate-kz-* utilities. */
 @theme inline {
   --animate-kz-appear: kz-appear 150ms var(--kz-delay) both;
   --animate-kz-spin: kz-spin var(--kz-turn) linear infinite;
-  /* Spinner's default: wait, fade in, and turn from the start. */
   --animate-kz-appear-spin:
     kz-appear 150ms var(--kz-delay) both, kz-spin var(--kz-turn) linear infinite;
   --animate-kz-draw-1: kz-draw-1 var(--kz-draw) var(--kz-ease) infinite;
@@ -246,7 +319,6 @@
       transform: rotate(360deg);
     }
   }
-  /* Loader's horn: the stem, then the two arms. */
   @keyframes kz-draw-1 {
     0% {
       stroke-dashoffset: 100;
@@ -276,7 +348,6 @@
       opacity: 0;
     }
   }
-  /* Loader's cloud: the stem, the central horn, the base line's horns. */
   @keyframes kz-draw-a {
     0% {
       stroke-dashoffset: 100;
@@ -321,9 +392,6 @@
       opacity: 0;
     }
   }
-  /* DeployProgress's indeterminate bar: the roll unrolls and rolls back.
-     --v is registered as a number (@property) by deploy-progress.tsx, so it
-     animates and transitions. */
   @keyframes kz-bar-v {
     from {
       --v: 6;
@@ -340,26 +408,36 @@
   stroke-linejoin: round;
 }
 
+/* Tabular figures for CPU, RAM, durations, timestamps and table metrics. */
+@utility kz-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luminous Kazakh sky-turquoise hero wash for marketing surfaces. */
+@utility kz-hero-sheen {
+  background-image: var(--hero-gradient);
+}
+
 /* DeployProgress's bar: the line drawn up to --v (0–100). */
 @utility kz-bar-fill {
   stroke-dasharray: var(--v, 0) 100;
 }
 
-/* The felt roll at the end of DeployProgress's bar: a spiral with a constant
-   pitch that loses its outer turns, turns and drops as --v grows; its outer
-   end always sits on the end of the line, and at 100% no roll is left. The
-   transform needs sqrt(): DeployProgress shows the roll only where it's
-   supported (supports-[scale:sqrt(4)]), and the line alone elsewhere. */
+/* The roll at the end of DeployProgress's bar. */
 @utility kz-bar-roll {
   --u: sqrt(calc(1 - var(--v, 0) / 100));
   stroke-dasharray: calc(100 - var(--v, 0)) 100;
-  /* px here are the bar's viewBox units: they scale with the SVG. */
   transform: translate(calc(2px + var(--v, 0) * 1.56px), calc(20px - 8.4px * var(--u)))
     rotate(calc(90deg - 720deg * var(--u)));
 }
 
-/* The preview site's page, not part of the theme. */
+/* The preview site's page styles — not part of the theme registry item. */
 @layer base {
+  html {
+    accent-color: var(--turquoise);
+    scrollbar-color: var(--input) transparent;
+  }
+
   body {
     @apply min-h-svh bg-background text-foreground;
     font: 400 var(--text-body-lg) / var(--text-body-lg--line-height) var(--font-sans);
@@ -376,5 +454,11 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    html {
+      scrollbar-width: auto;
+    }
   }
 }

@@ -26,5 +26,6 @@ dist
 mise.local.toml
 .env*
 
-# The registry's JSON, built by `shadcn build` in CI
+# The registry's JSON and standalone pure-CSS tokens, built in CI
 /public/r
+/public/tokens.css

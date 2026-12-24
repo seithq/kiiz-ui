@@ -20,18 +20,59 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Theme",
-      "description": "The Kiiz design tokens: palette, light and dark colours, type styles, radii, shadows, fonts, and the kz-* motion of Spinner, Loader and DeployProgress. Its cssVars and css are built from src/index.css."
+      "description": "The Kiiz design tokens (Бирюза × Орнамент): palette, light and dark obsidian colours, type styles, radii, shadows, fonts, and the kz-* motion of Spinner, Loader and DeployProgress. Built from src/index.css alongside public/tokens.css."
     },
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Button and buttonVariants, in the Kiiz colours.",
+      "description": "Button and buttonVariants, including tactile ornament-red brand pills and monochrome obsidian CTAs.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
       "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
       "files": [
         {
           "path": "registry/new-york/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:ui",
+      "title": "Status badge",
+      "description": "Semantic status pill (ready, warning, error, info, neutral) combining shape and text with colour.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/status-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "surface-card",
+      "type": "registry:ui",
+      "title": "Surface card",
+      "description": "Hairline surface card with optional subtle top radial glow for console panels and editorial blocks.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/surface-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Accessible single-row horizontal tabs with keyboard arrow navigation and turquoise active indicator.",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]
