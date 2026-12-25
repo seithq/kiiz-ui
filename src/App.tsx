@@ -189,35 +189,43 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
 
         <Item
           name="button"
-          summary="Монохромная основная кнопка консоли, тактильная орнаментально-красная пилюля для лендинга и вторичные варианты."
+          summary="Единые кнопки-пилюли для всей системы: монохромный primary в консоли, мягкий малиновый destructive и тактильный brand-акцент на лендинге."
         >
-          <div className="flex flex-wrap items-center gap-3">
-            <Button shape="pill">Собрать</Button>
-            <Button variant="brand" size="lg">
-              Начать бесплатно <ArrowRight />
-            </Button>
-            <Button variant="secondary" shape="pill">
-              Логи
-            </Button>
-            <Button variant="outline">Настройки</Button>
-            <Button variant="ghost">Отмена</Button>
-            <Button variant="destructive">Удалить</Button>
-            <Button variant="link">Документация</Button>
-            <Button size="icon" shape="pill" aria-label="Добавить">
-              <Plus />
-            </Button>
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button>Собрать</Button>
+              <Button variant="secondary">Логи</Button>
+              <Button variant="outline">Настройки</Button>
+              <Button variant="ghost">Отмена</Button>
+              <Button variant="destructive">Удалить</Button>
+              <Button size="icon" aria-label="Добавить">
+                <Plus />
+              </Button>
+              <Button variant="link">Документация</Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
+              <Button variant="brand" size="lg">
+                Начать бесплатно <ArrowRight />
+              </Button>
+              <Button variant="brand">Запустить проект</Button>
+              <span className="text-small text-muted-foreground">
+                variant=&quot;brand&quot; — только для главных CTA на лендинге
+              </span>
+            </div>
           </div>
         </Item>
 
         <Item
           name="status-badge"
-          summary="Семантические статусы с формой и текстом (не зависят только от цвета)."
+          summary="Семантические бейджи со стеклянным ободком и живыми индикаторами (ореол, мини-Шимай на сборке, ромб Тұмар, крестик ошибки и пунктир для «Скоро»)."
         >
           <div className="flex flex-wrap items-center gap-2.5">
             <StatusBadge tone="ready">Готова</StatusBadge>
             <StatusBadge tone="ready">Подключён</StatusBadge>
             <StatusBadge tone="warning">Сборка</StatusBadge>
-            <StatusBadge tone="info">Go 1.24</StatusBadge>
+            <StatusBadge tone="info" className="font-mono">
+              Go 1.24
+            </StatusBadge>
             <StatusBadge tone="error">Ошибка сборки</StatusBadge>
             <StatusBadge tone="neutral">Скоро</StatusBadge>
           </div>

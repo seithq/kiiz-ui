@@ -89,7 +89,7 @@
   --muted-foreground: #46585c;
   --accent: #e6f7f5;
   --accent-foreground: #111c1e;
-  --destructive: #b3261e;
+  --destructive: #be123c;
   --destructive-foreground: #ffffff;
   --border: #d9e4e4;
   --input: #7c9095;
@@ -105,8 +105,8 @@
   --status-ready-bg: #e6f6ed;
   --status-warning: #9a5b00;
   --status-warning-bg: #fef3dc;
-  --status-error: #b3261e;
-  --status-error-bg: #fce8e6;
+  --status-error: #be123c;
+  --status-error-bg: #fff1f2;
   --contrast-band: #0c1618;
 
   /* Non-colour tokens. */

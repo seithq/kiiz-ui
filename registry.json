@@ -39,7 +39,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Button and buttonVariants, including tactile ornament-red brand pills and monochrome obsidian CTAs.",
+      "description": "Pill-first Button and buttonVariants: monochrome console actions, soft crimson destructive, and tactile ornament-red brand CTAs.",
       "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
       "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
       "files": [
@@ -53,7 +53,7 @@
       "name": "status-badge",
       "type": "registry:ui",
       "title": "Status badge",
-      "description": "Semantic status pill (ready, warning, error, info, neutral) combining shape and text with colour.",
+      "description": "Semantic status pill with specular rim and distinct indicators (halo dot, spinning mini-Шимай, diamond, cross, dashed outline).",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
       "files": [

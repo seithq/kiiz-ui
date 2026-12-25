@@ -13,7 +13,7 @@ const buttonVariants = cva(
         brand:
           "bg-brand text-brand-foreground shadow-[inset_0_0_0_1.5px_var(--brand-ring)] hover:bg-red-600 dark:text-slate-50 dark:hover:bg-red-500",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:opacity-90 focus-visible:ring-destructive",
+          "border border-destructive/25 bg-status-error-bg text-destructive hover:border-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:ring-destructive",
         outline:
           "border border-border bg-background text-foreground shadow-sm hover:border-input hover:bg-secondary",
         secondary: "bg-secondary text-secondary-foreground hover:bg-surface-strong",
@@ -21,26 +21,19 @@ const buttonVariants = cva(
         link: "text-link underline-offset-4 hover:underline"
       },
       shape: {
-        default: "rounded-md",
-        pill: "rounded-full"
+        pill: "rounded-full",
+        rounded: "rounded-lg"
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 px-3 text-small has-[>svg]:px-2.5",
+        default: "h-9 px-4 py-2 has-[>svg]:px-3.5",
+        sm: "h-8 px-3.5 text-small has-[>svg]:px-3",
         lg: "h-11 px-6 text-body-lg has-[>svg]:px-5",
         icon: "size-9"
       }
     },
-    compoundVariants: [
-      {
-        variant: "brand",
-        shape: "default",
-        className: "rounded-full"
-      }
-    ],
     defaultVariants: {
       variant: "default",
-      shape: "default",
+      shape: "pill",
       size: "default"
     }
   }
