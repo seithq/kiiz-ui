@@ -21,10 +21,10 @@ function useTabsContext() {
 
 /**
  * Accessible horizontal tabbed interface following WAI-ARIA and Modern Web
- * Guidance: single-row horizontal scroll (never wraps), keyboard arrow/Home/End
- * navigation, non-colour-only border indicator on `aria-selected="true"`
- * (survives Forced Colors Mode with zero layout shift), and an unstyled outer
- * tabpanel container so hidden panels never leave empty strips.
+ * Guidance: single-row capsule track (never wraps, scrolls horizontally on
+ * narrow screens), elevated active pill with specular rim and turquoise icon /
+ * count accents, keyboard arrow/Home/End navigation, Forced Colors support,
+ * and an unstyled outer tabpanel container.
  */
 function Tabs({
   value: controlledValue,
@@ -118,7 +118,7 @@ function TabsList({
       aria-orientation="horizontal"
       onKeyDown={handleKeyDown}
       className={cn(
-        "flex [scroll-snap-type:inline_proximity] flex-nowrap items-center gap-1 overflow-x-auto border-b border-border",
+        "inline-flex w-fit max-w-full [scroll-snap-type:inline_proximity] flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-border bg-secondary p-1",
         className
       )}
       {...props}
@@ -128,12 +128,15 @@ function TabsList({
 
 function TabsTrigger({
   value,
+  count,
   className,
   onClick,
   children,
   ...props
 }: React.ComponentProps<"button"> & {
   value: string
+  /** Optional count badge displayed next to the tab label (e.g. number of deploys or env vars). */
+  count?: React.ReactNode
 }) {
   const { baseId, value: activeValue, onValueChange } = useTabsContext()
   const selected = activeValue === value
@@ -156,12 +159,17 @@ function TabsTrigger({
         }
       }}
       className={cn(
-        "relative flex-none cursor-pointer [scroll-snap-align:start] px-3.5 py-2.5 text-body font-medium whitespace-nowrap text-muted-foreground transition-[color] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50 aria-selected:text-foreground aria-selected:after:absolute aria-selected:after:inset-x-0 aria-selected:after:bottom-0 aria-selected:after:border-b-2 aria-selected:after:border-turquoise aria-selected:after:content-[''] motion-reduce:transition-none forced-colors:aria-selected:after:border-[Highlight]",
+        "group relative inline-flex flex-none cursor-pointer [scroll-snap-align:start] items-center gap-1.5 rounded-full border border-transparent px-3.5 py-1.5 text-small font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,border-color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-secondary disabled:pointer-events-none disabled:opacity-50 aria-selected:border-border aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm motion-reduce:transition-none dark:aria-selected:border-white/12 dark:aria-selected:bg-[#1f282d] dark:aria-selected:shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] forced-colors:aria-selected:border-[Highlight] [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:transition-colors aria-selected:[&_svg]:text-turquoise",
         className
       )}
       {...props}
     >
       {children}
+      {count !== undefined && (
+        <span className="rounded-full bg-surface-strong px-1.5 py-px font-mono text-[11px] leading-4 text-muted-foreground kz-tabular transition-colors group-aria-selected:bg-turquoise-soft group-aria-selected:text-turquoise">
+          {count}
+        </span>
+      )}
     </button>
   )
 }

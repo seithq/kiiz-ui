@@ -54,18 +54,18 @@ that file to `cn()` alone so taking the Kiiz one loses nothing.
 Accessible names are props, in Russian by default; an app in another language
 passes its own sentences (`label`, `failedLabel`, `doneLabel`).
 
-| Item              | What it is                                                                        |
-| ----------------- | --------------------------------------------------------------------------------- |
-| `utils`           | `cn()` that keeps the Kiiz type styles (`text-h1`) next to colours                |
-| `theme`           | The **Бирюза × Орнамент** design tokens and `kz-*` motion (+ `public/tokens.css`) |
-| `brand-logo`      | `BrandMark` (A4 `rx 30` tile) and `BrandLogo` with baked Fraunces Soft wordmark   |
-| `button`          | `Button` and `buttonVariants` (console monochrome + tactile `brand` pill)         |
-| `status-badge`    | `StatusBadge` (`ready`, `warning`, `error`, `info`, `neutral`) with shape + text  |
-| `surface-card`    | `SurfaceCard` hairline panels with optional `turquoise` / `coral` radial sheen    |
-| `tabs`            | Accessible single-row horizontal `Tabs` with arrow navigation & turquoise bar     |
-| `spinner`         | `Spinner`: a short wait; in a button, inherits the button's colour                |
-| `loader`          | `Loader`: a section's or the app's first load, the horn or the cloud              |
-| `deploy-progress` | `DeployProgress`: a long process, as steps or a bar                               |
+| Item              | What it is                                                                         |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| `utils`           | `cn()` that keeps the Kiiz type styles (`text-h1`) next to colours                 |
+| `theme`           | The **Бирюза × Орнамент** design tokens and `kz-*` motion (+ `public/tokens.css`)  |
+| `brand-logo`      | `BrandMark` (A4 `rx 30` tile) and `BrandLogo` with baked Fraunces Soft wordmark    |
+| `button`          | `Button` and `buttonVariants` (console monochrome + tactile `brand` pill)          |
+| `status-badge`    | `StatusBadge` (`ready`, `warning`, `error`, `info`, `neutral`) with shape + text   |
+| `surface-card`    | `SurfaceCard` hairline panels with optional `turquoise` / `coral` radial sheen     |
+| `tabs`            | Accessible single-row capsule `Tabs` with elevated pill, icons, counts & arrow nav |
+| `spinner`         | `Spinner`: a short wait; in a button, inherits the button's colour                 |
+| `loader`          | `Loader`: a section's or the app's first load, the horn or the cloud               |
+| `deploy-progress` | `DeployProgress`: a long process, as steps or a bar                                |
 
 ## Getting started
 

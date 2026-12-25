@@ -1,4 +1,15 @@
-import { ArrowRight, Monitor, Moon, Plus, Sun } from "lucide-react"
+import {
+  ArrowRight,
+  Globe,
+  KeyRound,
+  LayoutGrid,
+  Monitor,
+  Moon,
+  Plus,
+  Rocket,
+  Settings,
+  Sun
+} from "lucide-react"
 import type { ReactNode } from "react"
 import { useState } from "react"
 
@@ -273,15 +284,25 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
 
         <Item
           name="tabs"
-          summary="Доступные однострочные горизонтальные вкладки с клавиатурной навигацией и бирюзовым индикатором."
+          summary="Объёмная плавающая капсула в треке (в единой пластике с кнопками-пилюлями), бирюзовые иконки и счётчики, клавиатурная навигация."
         >
-          <Tabs defaultValue="overview">
+          <Tabs defaultValue="deploys">
             <TabsList aria-label="Разделы приложения">
-              <TabsTrigger value="overview">Обзор</TabsTrigger>
-              <TabsTrigger value="deploys">Деплои</TabsTrigger>
-              <TabsTrigger value="network">Сеть</TabsTrigger>
-              <TabsTrigger value="env">Переменные</TabsTrigger>
-              <TabsTrigger value="settings">Настройки</TabsTrigger>
+              <TabsTrigger value="overview">
+                <LayoutGrid aria-hidden="true" /> Обзор
+              </TabsTrigger>
+              <TabsTrigger value="deploys" count={12}>
+                <Rocket aria-hidden="true" /> Деплои
+              </TabsTrigger>
+              <TabsTrigger value="network" count={2}>
+                <Globe aria-hidden="true" /> Сеть
+              </TabsTrigger>
+              <TabsTrigger value="env" count={9}>
+                <KeyRound aria-hidden="true" /> Переменные
+              </TabsTrigger>
+              <TabsTrigger value="settings">
+                <Settings aria-hidden="true" /> Настройки
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="overview">
               <p className="text-body text-muted-foreground">
@@ -321,7 +342,7 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
             <Spinner size="md" delayed={false} />
             <Spinner size="lg" delayed={false} />
             <Spinner size="lg" label="Загрузка" />
-            <Button shape="pill" disabled>
+            <Button disabled>
               <Spinner delayed={false} /> Сборка
             </Button>
             <Button variant="outline" disabled>

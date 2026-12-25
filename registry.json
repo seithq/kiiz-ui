@@ -81,7 +81,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Accessible single-row horizontal tabs with keyboard arrow navigation and turquoise active indicator.",
+      "description": "Accessible single-row capsule track tabs with elevated active pill, turquoise icon and count accents, and keyboard arrow navigation.",
       "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
       "files": [
         {
