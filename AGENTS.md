@@ -47,7 +47,7 @@ Before finishing a change, `mise run check` and `mise run build` must pass.
   nothing from an app (no i18n), and each name is one whole sentence the app
   can replace.
 - Every item gets a demo in `src/App.tsx`.
-- `public/r` and `public/tokens.css` are built, never committed.
+- `public/r`, `public/tokens.css`, `public/components.css`, and `public/kiiz.css` are built, never committed.
 - Versions are pinned in mise.toml (Node.js, pnpm) and the pnpm catalog
   (Vite+). Never relax pnpm's `minimumReleaseAge` or add to `allowBuilds`
   without asking.

@@ -1,46 +1,42 @@
-import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-const surfaceCardVariants = cva(
-  "relative overflow-hidden border border-border bg-card text-card-foreground shadow-sm",
-  {
-    variants: {
-      density: {
-        default: "rounded-xl",
-        editorial: "rounded-3xl"
-      },
-      glow: {
-        none: "",
-        turquoise:
-          "bg-[radial-gradient(120%_70%_at_50%_0%,var(--turquoise-soft)_0%,transparent_72%)]",
-        coral:
-          "bg-[radial-gradient(120%_70%_at_50%_0%,var(--red-100)_0%,transparent_72%)] dark:bg-none"
-      }
-    },
-    defaultVariants: {
-      density: "default",
-      glow: "none"
-    }
-  }
-)
+import "./surface-card.css"
 
-/**
- * Hairline surface card for Console resource panels and Landing bento blocks.
- * Avoid nesting SurfaceCard inside another SurfaceCard — separate internal
- * rows with whitespace or hairline dividers instead.
- */
+type SurfaceCardGlow = "none" | "turquoise" | "coral"
+type SurfaceCardDensity = "default" | "editorial"
+
+function surfaceCardVariants({
+  glow = "none",
+  density = "default",
+  className
+}: {
+  glow?: SurfaceCardGlow
+  density?: SurfaceCardDensity
+  className?: string
+} = {}) {
+  return cn(
+    "kz-card",
+    glow !== "none" && `kz-card--${glow}`,
+    density !== "default" && `kz-card--${density}`,
+    className
+  )
+}
+
 function SurfaceCard({
   className,
-  density,
-  glow,
+  glow = "none",
+  density = "default",
   ...props
-}: React.ComponentProps<"section"> & VariantProps<typeof surfaceCardVariants>) {
+}: React.ComponentProps<"article"> & {
+  glow?: SurfaceCardGlow
+  density?: SurfaceCardDensity
+}) {
   return (
-    <section
+    <article
       data-slot="surface-card"
-      className={cn(surfaceCardVariants({ density, glow }), className)}
+      className={surfaceCardVariants({ glow, density, className })}
       {...props}
     />
   )
@@ -50,39 +46,31 @@ function SurfaceCardHeader({ className, ...props }: React.ComponentProps<"header
   return (
     <header
       data-slot="surface-card-header"
-      className={cn("flex items-start justify-between gap-4 px-6 pt-6 pb-3", className)}
+      className={cn("kz-card-header", className)}
       {...props}
     />
   )
 }
 
 function SurfaceCardTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return (
-    <h3
-      data-slot="surface-card-title"
-      className={cn("text-h3 tracking-tight text-card-foreground", className)}
-      {...props}
-    />
-  )
+  return <h3 data-slot="surface-card-title" className={cn("kz-card-title", className)} {...props} />
 }
 
 function SurfaceCardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <p
-      data-slot="surface-card-description"
-      className={cn("text-body text-muted-foreground", className)}
-      {...props}
-    />
+    <p data-slot="surface-card-description" className={cn("kz-card-desc", className)} {...props} />
+  )
+}
+
+function SurfaceCardAction({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="surface-card-action" className={cn("kz-card-action", className)} {...props} />
   )
 }
 
 function SurfaceCardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="surface-card-content"
-      className={cn("px-6 pb-6 text-body", className)}
-      {...props}
-    />
+    <div data-slot="surface-card-content" className={cn("kz-card-content", className)} {...props} />
   )
 }
 
@@ -90,10 +78,7 @@ function SurfaceCardFooter({ className, ...props }: React.ComponentProps<"footer
   return (
     <footer
       data-slot="surface-card-footer"
-      className={cn(
-        "flex items-center justify-between gap-3 border-t border-border px-6 py-4 text-small text-muted-foreground",
-        className
-      )}
+      className={cn("kz-card-footer", className)}
       {...props}
     />
   )
@@ -101,10 +86,13 @@ function SurfaceCardFooter({ className, ...props }: React.ComponentProps<"footer
 
 export {
   SurfaceCard,
+  SurfaceCardAction,
   SurfaceCardContent,
   SurfaceCardDescription,
   SurfaceCardFooter,
   SurfaceCardHeader,
   SurfaceCardTitle,
-  surfaceCardVariants
+  surfaceCardVariants,
+  type SurfaceCardDensity,
+  type SurfaceCardGlow
 }

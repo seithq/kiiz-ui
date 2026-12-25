@@ -4,9 +4,9 @@
 
 The Kiiz design tokens (**Бирюза × Орнамент**) and component registry for the
 [shadcn CLI](https://ui.shadcn.com/docs/registry), served at
-https://ui.kiiz.cloud alongside a standalone pure-CSS token sheet at
-https://ui.kiiz.cloud/tokens.css. Apps copy components into their own code, so
-nothing here is a runtime dependency.
+https://ui.kiiz.cloud alongside standalone pure-CSS bundles at
+https://ui.kiiz.cloud/kiiz.css (`/tokens.css` + `/components.css`). Apps copy
+components into their own code, so nothing here is a runtime dependency.
 
 ## Palette balance (90 / 8 / 2)
 
@@ -38,8 +38,12 @@ pnpm dlx shadcn@latest add @kiiz/button @kiiz/status-badge @kiiz/surface-card @k
 ```
 
 For pure modern CSS sites without Tailwind (such as `kiiz.cloud`), import or
-sync `public/tokens.css`, generated from the same `src/index.css` source by
-`scripts/theme.ts`.
+sync `public/kiiz.css` (or `public/tokens.css` + `public/components.css`
+separately), generated from the same `src/index.css` and `registry/new-york/ui/*.css`
+sources by `scripts/theme.ts`. Core components (`brand-logo`, `button`,
+`status-badge`, `surface-card`, `tabs`) author their styles in cascade-layered
+pure CSS (`@layer components`, native nesting, `color-mix()`), keeping HTML and
+JSX free of utility-class clutter.
 
 The components use the Kiiz design tokens (colours, type styles, radii, the
 `kz-*` motion), and each one brings `@kiiz/theme`, which writes them into the

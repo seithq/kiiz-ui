@@ -2,6 +2,8 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+import "./tabs.css"
+
 type TabsContextValue = {
   baseId: string
   value: string
@@ -21,10 +23,9 @@ function useTabsContext() {
 
 /**
  * Accessible horizontal tabbed interface following WAI-ARIA and Modern Web
- * Guidance: single-row capsule track (never wraps, scrolls horizontally on
- * narrow screens), elevated active pill with specular rim and turquoise icon /
- * count accents, keyboard arrow/Home/End navigation, Forced Colors support,
- * and an unstyled outer tabpanel container.
+ * Guidance: single-row capsule track, elevated active pill with specular rim
+ * and turquoise icon/count accents, keyboard arrow/Home/End navigation, Forced
+ * Colors support, and an unstyled outer tabpanel container.
  */
 function Tabs({
   value: controlledValue,
@@ -57,7 +58,7 @@ function Tabs({
     <TabsContext.Provider
       value={{ baseId, value, onValueChange: handleValueChange, activationMode }}
     >
-      <div data-slot="tabs" className={cn("flex flex-col", className)} {...props} />
+      <div data-slot="tabs" className={cn("kz-tabs", className)} {...props} />
     </TabsContext.Provider>
   )
 }
@@ -117,10 +118,7 @@ function TabsList({
       role="tablist"
       aria-orientation="horizontal"
       onKeyDown={handleKeyDown}
-      className={cn(
-        "inline-flex w-fit max-w-full [scroll-snap-type:inline_proximity] flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-border bg-secondary p-1",
-        className
-      )}
+      className={cn("kz-tabs-list", className)}
       {...props}
     />
   )
@@ -135,7 +133,7 @@ function TabsTrigger({
   ...props
 }: React.ComponentProps<"button"> & {
   value: string
-  /** Optional count badge displayed next to the tab label (e.g. number of deploys or env vars). */
+  /** Optional count badge displayed next to the tab label. */
   count?: React.ReactNode
 }) {
   const { baseId, value: activeValue, onValueChange } = useTabsContext()
@@ -158,18 +156,11 @@ function TabsTrigger({
           event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })
         }
       }}
-      className={cn(
-        "group relative inline-flex flex-none cursor-pointer [scroll-snap-align:start] items-center gap-1.5 rounded-full border border-transparent px-3.5 py-1.5 text-small font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,border-color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-secondary disabled:pointer-events-none disabled:opacity-50 aria-selected:border-border aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-sm motion-reduce:transition-none dark:aria-selected:border-white/12 dark:aria-selected:bg-[#1f282d] dark:aria-selected:shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] forced-colors:aria-selected:border-[Highlight] [&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:transition-colors aria-selected:[&_svg]:text-turquoise",
-        className
-      )}
+      className={cn("kz-tabs-trigger", className)}
       {...props}
     >
       {children}
-      {count !== undefined && (
-        <span className="rounded-full bg-surface-strong px-1.5 py-px font-mono text-[11px] leading-4 text-muted-foreground kz-tabular transition-colors group-aria-selected:bg-turquoise-soft group-aria-selected:text-turquoise">
-          {count}
-        </span>
-      )}
+      {count !== undefined && <span className="kz-tabs-count">{count}</span>}
     </button>
   )
 }
@@ -195,7 +186,7 @@ function TabsContent({
       tabIndex={selected ? 0 : undefined}
       {...props}
     >
-      <div className={cn("pt-6", className)}>{children}</div>
+      <div className={cn("kz-tabs-panel", className)}>{children}</div>
     </div>
   )
 }
