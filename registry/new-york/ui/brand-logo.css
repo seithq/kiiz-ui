@@ -1,0 +1,50 @@
+@layer components {
+  .kz-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-shrink: 0;
+    color: var(--foreground);
+
+    &[data-size="sm"] {
+      gap: 0.5rem;
+    }
+
+    &[data-size="lg"] {
+      gap: 0.875rem;
+    }
+  }
+
+  .kz-brand-mark {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+
+    &[data-size="sm"] {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    &[data-size="lg"] {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+
+  .kz-brand-word {
+    display: block;
+    width: auto;
+    height: 1.25rem;
+    flex-shrink: 0;
+    fill: currentColor;
+
+    &[data-size="sm"] {
+      height: 1.05rem;
+    }
+
+    &[data-size="lg"] {
+      height: 2rem;
+    }
+  }
+}

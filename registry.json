@@ -20,18 +20,90 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Theme",
-      "description": "The Kiiz design tokens: palette, light and dark colours, type styles, radii, shadows, fonts, and the kz-* motion of Spinner, Loader and DeployProgress. Its cssVars and css are built from src/index.css."
+      "description": "The Kiiz design tokens (Бирюза × Орнамент): palette, light and dark obsidian colours, type styles, radii, shadows, fonts, and the kz-* motion. Built from src/index.css alongside public/tokens.css and public/kiiz.css."
+    },
+    {
+      "name": "brand-logo",
+      "type": "registry:ui",
+      "title": "Brand logo",
+      "description": "The Kiiz emblem (white Мүйіз ornament on a soft-rounded ornament-red tile) and horizontal lockup with baked Fraunces Soft vector wordmark.",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/brand-logo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/new-york/ui/brand-logo.css",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Button and buttonVariants, in the Kiiz colours.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "description": "Pill-first Button and buttonVariants in pure modern CSS: monochrome console actions, soft crimson destructive, and tactile ornament-red brand CTAs.",
+      "dependencies": ["@radix-ui/react-slot"],
       "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
       "files": [
         {
           "path": "registry/new-york/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/new-york/ui/button.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:ui",
+      "title": "Status badge",
+      "description": "Semantic status pill in pure CSS with specular rim and distinct indicators (halo dot, spinning mini-Шимай, diamond, cross, dashed outline).",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/status-badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/new-york/ui/status-badge.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "surface-card",
+      "type": "registry:ui",
+      "title": "Surface card",
+      "description": "Semantic article card in pure CSS with hairline border and optional subtle top radial glow for console panels and editorial blocks.",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/surface-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/new-york/ui/surface-card.css",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Accessible single-row capsule track tabs in pure CSS with elevated active pill, turquoise icon and count accents, and keyboard arrow navigation.",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/new-york/ui/tabs.css",
           "type": "registry:ui"
         }
       ]

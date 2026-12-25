@@ -87,7 +87,7 @@ function DeployProgressSteps({
     <svg
       data-slot="deploy-progress"
       className={cn(
-        "h-auto w-(--kz-steps-width) fill-none stroke-current stroke-3 text-brand",
+        "h-auto w-(--kz-steps-width) fill-none stroke-current stroke-3 text-turquoise",
         className
       )}
       style={{ "--kz-steps-width": `${units * REM_PER_UNIT}rem`, ...style } as React.CSSProperties}
@@ -111,11 +111,11 @@ function DeployProgressSteps({
         const x = PITCH * step
         const state =
           step < finished
-            ? "stroke-brand"
+            ? "stroke-turquoise"
             : step === finished
               ? failed
                 ? "stroke-destructive"
-                : "origin-center animate-kz-spin stroke-brand transform-fill motion-reduce:animate-none"
+                : "origin-center animate-kz-spin stroke-turquoise transform-fill motion-reduce:animate-none"
               : "stroke-surface-strong"
 
         return (
@@ -124,7 +124,7 @@ function DeployProgressSteps({
               <path
                 className={cn(
                   "stroke-2",
-                  step < finished ? "stroke-brand" : "stroke-surface-strong"
+                  step < finished ? "stroke-turquoise" : "stroke-surface-strong"
                 )}
                 d={`M${x + 20} 10 H${x + 28}`}
               />
@@ -158,7 +158,7 @@ function DeployProgressBar({
       data-slot="deploy-progress"
       className={cn(
         "h-5.5 w-40 overflow-visible fill-none stroke-current stroke-3 [transition:--v_0.4s_var(--kz-ease)] motion-reduce:transition-none",
-        failed ? "text-destructive" : "text-brand",
+        failed ? "text-destructive" : "text-turquoise",
         !determinate &&
           !failed &&
           "animate-kz-bar-v motion-reduce:animate-none motion-reduce:[--v:50]",

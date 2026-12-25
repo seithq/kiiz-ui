@@ -1,0 +1,179 @@
+@layer components {
+  .kz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 1rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font: 500 0.875rem / 1.25rem var(--font-sans);
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out,
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+
+    &:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--destructive);
+    }
+
+    & svg {
+      flex-shrink: 0;
+      pointer-events: none;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .kz-btn--brand {
+    background: var(--brand);
+    color: var(--brand-foreground);
+    box-shadow: var(--shadow-pill-brand);
+
+    &:hover:not(:disabled) {
+      opacity: 1;
+      background: var(--red-600);
+    }
+
+    .dark & {
+      color: var(--slate-50);
+
+      &:hover:not(:disabled) {
+        background: var(--red-500);
+      }
+    }
+  }
+
+  .kz-btn--destructive {
+    border-color: color-mix(in srgb, var(--destructive) 25%, transparent);
+    background: var(--status-error-bg);
+    color: var(--destructive);
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      opacity: 1;
+      border-color: var(--destructive);
+      background: var(--destructive);
+      color: var(--destructive-foreground);
+    }
+
+    &:focus-visible {
+      outline-color: var(--destructive);
+    }
+  }
+
+  .kz-btn--outline {
+    border-color: var(--border);
+    background: var(--background);
+    color: var(--foreground);
+
+    &:hover:not(:disabled) {
+      opacity: 1;
+      border-color: var(--input);
+      background: var(--secondary);
+    }
+  }
+
+  .kz-btn--secondary {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      opacity: 1;
+      background: var(--surface-strong);
+    }
+  }
+
+  .kz-btn--ghost {
+    background: transparent;
+    color: var(--foreground);
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      opacity: 1;
+      background: var(--secondary);
+    }
+  }
+
+  .kz-btn--link {
+    height: auto;
+    padding: 0;
+    background: transparent;
+    color: var(--link);
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .kz-btn--sm {
+    height: 2rem;
+    padding: 0 0.875rem;
+    font-size: 0.8125rem;
+  }
+
+  .kz-btn--lg {
+    height: 2.75rem;
+    padding: 0 1.5rem;
+    font-size: 1rem;
+  }
+
+  .kz-btn--icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+  }
+
+  .kz-btn--rounded {
+    border-radius: var(--radius-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kz-btn {
+      transition: none;
+
+      &:active:not(:disabled) {
+        transform: none;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kz-btn {
+      border: 1px solid ButtonBorder;
+    }
+  }
+}
