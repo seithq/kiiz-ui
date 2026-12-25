@@ -23,6 +23,19 @@
       "description": "The Kiiz design tokens (Бирюза × Орнамент): palette, light and dark obsidian colours, type styles, radii, shadows, fonts, and the kz-* motion of Spinner, Loader and DeployProgress. Built from src/index.css alongside public/tokens.css."
     },
     {
+      "name": "brand-logo",
+      "type": "registry:ui",
+      "title": "Brand logo",
+      "description": "The Kiiz emblem (white Мүйіз ornament on a soft-rounded ornament-red tile) and horizontal lockup with baked Fraunces Soft vector wordmark.",
+      "registryDependencies": ["@kiiz/theme", "@kiiz/utils"],
+      "files": [
+        {
+          "path": "registry/new-york/ui/brand-logo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

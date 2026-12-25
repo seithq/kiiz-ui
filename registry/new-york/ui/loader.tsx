@@ -47,7 +47,7 @@ function Loader({
     strokeLinecap: "round",
     strokeLinejoin: "round",
     className: cn(
-      "h-auto fill-none stroke-current stroke-6 text-brand",
+      "h-auto fill-none stroke-current stroke-6 text-turquoise",
       variant === "horn" ? "w-12" : "w-30",
       delayed && "animate-kz-appear",
       className

@@ -59,7 +59,7 @@ function Spinner({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={cn(
-        "fill-none stroke-current text-brand in-data-[slot=button]:text-inherit",
+        "fill-none stroke-current text-turquoise in-data-[slot=button]:text-inherit",
         SIZES[size],
         delayed
           ? "animate-kz-appear-spin motion-reduce:animate-kz-appear"

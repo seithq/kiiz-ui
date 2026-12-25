@@ -14,10 +14,12 @@ nothing here is a runtime dependency.
   light mode; neutral obsidian-slate (`#0e1113` / `#151a1d`) in dark mode.
 - **8% Turquoise (`--turquoise`):** `#0f766e` (light) / `#2dd4bf` (dark) plus
   the luminous sky-turquoise hero wash (`--hero-gradient`) for atmosphere,
-  active tabs, selected tiers, and links.
-- **2% Ornament red (`--brand`):** `#c42e25` / `#b3261e` for the horn ornament
-  and tactile landing primary pill (`variant="brand"`). Console dark mode uses
-  a calm monochrome paper-white primary action (`--primary: #f5f6f7`).
+  active tabs, selected tiers, links, and the `Spinner` / `Loader` /
+  `DeployProgress` ornament motion.
+- **2% Ornament red (`--brand`):** `#c42e25` / `#b3261e` for the `BrandMark`
+  tile (white Мүйіз on a soft-rounded `rx 30` badge) and tactile landing
+  primary pill (`variant="brand"`). Console dark mode uses a calm monochrome
+  paper-white primary action (`--primary: #f5f6f7`).
 
 ## Using the registry
 
@@ -56,6 +58,7 @@ passes its own sentences (`label`, `failedLabel`, `doneLabel`).
 | ----------------- | --------------------------------------------------------------------------------- |
 | `utils`           | `cn()` that keeps the Kiiz type styles (`text-h1`) next to colours                |
 | `theme`           | The **Бирюза × Орнамент** design tokens and `kz-*` motion (+ `public/tokens.css`) |
+| `brand-logo`      | `BrandMark` (A4 `rx 30` tile) and `BrandLogo` with baked Fraunces Soft wordmark   |
 | `button`          | `Button` and `buttonVariants` (console monochrome + tactile `brand` pill)         |
 | `status-badge`    | `StatusBadge` (`ready`, `warning`, `error`, `info`, `neutral`) with shape + text  |
 | `surface-card`    | `SurfaceCard` hairline panels with optional `turquoise` / `coral` radial sheen    |

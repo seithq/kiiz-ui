@@ -2,6 +2,7 @@ import { ArrowRight, Monitor, Moon, Plus, Sun } from "lucide-react"
 import type { ReactNode } from "react"
 import { useState } from "react"
 
+import { BrandLogo, BrandMark } from "@/registry/new-york/ui/brand-logo"
 import { Button } from "@/registry/new-york/ui/button"
 import { DeployProgress } from "@/registry/new-york/ui/deploy-progress"
 import { Loader } from "@/registry/new-york/ui/loader"
@@ -73,7 +74,10 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
       <header className="border-b border-border kz-hero-sheen dark:bg-none">
         <div className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="font-mono text-small font-medium text-foreground">ui.kiiz.cloud</span>
+            <div className="flex items-center gap-3">
+              <BrandLogo size="md" />
+              <span className="font-mono text-label text-muted-foreground">ui.kiiz.cloud</span>
+            </div>
             <div
               role="group"
               aria-label="Тема оформления"
@@ -152,6 +156,34 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
               </a>
               .
             </p>
+          </div>
+        </Item>
+
+        <Item
+          name="brand-logo"
+          summary="Фирменная плитка A4 (белый Мүйіз на орнаментально-красной плитке rx 30) и горизонтальный логотип с запечённой векторной типографикой Fraunces Soft."
+        >
+          <div className="flex flex-wrap items-center gap-8">
+            <div className="space-y-2">
+              <BrandLogo size="lg" />
+              <p className="font-mono text-label text-muted-foreground">size=&quot;lg&quot;</p>
+            </div>
+            <div className="space-y-2">
+              <BrandLogo size="md" />
+              <p className="font-mono text-label text-muted-foreground">size=&quot;md&quot;</p>
+            </div>
+            <div className="space-y-2">
+              <BrandLogo size="sm" />
+              <p className="font-mono text-label text-muted-foreground">size=&quot;sm&quot;</p>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-3">
+                <BrandMark size="lg" label="Kiiz" />
+                <BrandMark size="md" label="Kiiz" />
+                <BrandMark size="sm" label="Kiiz" />
+              </div>
+              <p className="font-mono text-label text-muted-foreground">BrandMark (markOnly)</p>
+            </div>
           </div>
         </Item>
 
