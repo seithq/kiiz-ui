@@ -1,10 +1,5 @@
-import { fileURLToPath } from "node:url"
-
-import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig, lazyPlugins } from "vite-plus"
-
-const path = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,11 +8,7 @@ export default defineConfig({
     singleQuote: false,
     sortPackageJson: true,
     sortImports: true,
-    trailingComma: "none",
-    sortTailwindcss: {
-      stylesheet: "src/index.css",
-      functions: ["cn", "cva"]
-    }
+    trailingComma: "none"
   },
   lint: {
     plugins: ["react", "typescript", "oxc"],
@@ -33,9 +24,8 @@ export default defineConfig({
     },
     overrides: [
       {
-        // shadcn components export their variants (buttonVariants) next to
-        // the component, and apps import them from there.
-        files: ["registry/**"],
+        // Library components export helper builders (e.g. buttonVariants) alongside components.
+        files: ["src/components/**"],
         rules: { "react/only-export-components": "off" }
       }
     ],
@@ -50,12 +40,5 @@ export default defineConfig({
       }
     ]
   },
-  // The paths in tsconfig.json: "@/lib" is the registry's own utils.
-  resolve: {
-    alias: [
-      { find: /^@\/lib\//, replacement: path("./registry/new-york/lib/") },
-      { find: /^@\//, replacement: path("./") }
-    ]
-  },
-  plugins: lazyPlugins(() => [react(), tailwindcss()])
+  plugins: lazyPlugins(() => [react()])
 })

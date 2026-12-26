@@ -222,6 +222,19 @@
     }
   }
 
+  .preview-display-sample {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 2.25rem;
+    letter-spacing: -0.02em;
+
+    & em {
+      color: var(--turquoise);
+      font-style: italic;
+    }
+  }
+
   .preview-cards-grid {
     display: grid;
     gap: 1rem;

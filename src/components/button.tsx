@@ -1,7 +1,7 @@
 import { Slot } from "@radix-ui/react-slot"
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cx } from "../lib/cx"
 
 import "./button.css"
 
@@ -27,7 +27,7 @@ function buttonVariants({
   shape?: ButtonShape
   className?: string
 } = {}) {
-  return cn(
+  return cx(
     "kz-btn",
     variant !== "default" && `kz-btn--${variant}`,
     size !== "default" && `kz-btn--${size}`,

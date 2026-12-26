@@ -1,0 +1,307 @@
+/* Kiiz Design Tokens — Бирюза × Орнамент (90 % neutral · 8 % turquoise · 2 % ornament red). */
+@property --v {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Palette */
+    --slate-50: #fafcfc;
+    --slate-100: #f4f8f8;
+    --slate-200: #e6efef;
+    --slate-300: #d1dfdf;
+    --slate-500: #5c7075;
+    --slate-600: #46585c;
+
+    --teal-50: #f0fbfa;
+    --teal-100: #d8f3f0;
+    --teal-200: #aee5df;
+    --teal-400: #2dd4bf;
+    --teal-600: #0f766e;
+    --teal-700: #115e59;
+    --teal-950: #0c1618;
+
+    --red-100: #fce8e6;
+    --red-300: #f4a59d;
+    --red-400: #e05246;
+    --red-500: #c42e25;
+    --red-600: #b3261e;
+    --red-700: #8e1f18;
+
+    --emerald-100: #e6f6ed;
+    --emerald-400: #34d399;
+    --emerald-700: #15803d;
+
+    --amber-100: #fef3dc;
+    --amber-400: #fbbf24;
+    --amber-700: #9a5b00;
+
+    --wine-300: #fb7185;
+    --wine-700: #be123c;
+
+    --ink-700: #252e33;
+    --ink-800: #151a1d;
+    --ink-900: #0e1113;
+
+    /* Semantic colours — Light ("Светлая") */
+    --background: #ffffff;
+    --foreground: #111c1e;
+    --card: #ffffff;
+    --card-foreground: #111c1e;
+    --popover: #ffffff;
+    --popover-foreground: #111c1e;
+    --primary: #111c1e;
+    --primary-foreground: #ffffff;
+    --secondary: #f4f8f8;
+    --secondary-foreground: #111c1e;
+    --muted: #f4f8f8;
+    --muted-foreground: #46585c;
+    --accent: #e6f7f5;
+    --accent-foreground: #111c1e;
+    --destructive: #be123c;
+    --destructive-foreground: #ffffff;
+    --border: #d9e4e4;
+    --input: #7c9095;
+    --ring: #0f766e;
+    --brand: #c42e25;
+    --brand-foreground: #ffffff;
+    --brand-ring: #f4a59d;
+    --turquoise: #0f766e;
+    --turquoise-soft: #e6f7f5;
+    --link: #0f766e;
+    --surface-strong: #e6efef;
+    --status-ready: #15803d;
+    --status-ready-bg: #e6f6ed;
+    --status-warning: #9a5b00;
+    --status-warning-bg: #fef3dc;
+    --status-error: #be123c;
+    --status-error-bg: #fff1f2;
+    --contrast-band: #0c1618;
+
+    /* Surfaces & Gradients */
+    --hero-gradient: linear-gradient(135deg, #fafefe 0%, #def6f4 42%, #ade4df 86%);
+
+    /* Radii */
+    --radius: 0.625rem;
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: var(--radius);
+    --radius-xl: 0.875rem;
+    --radius-2xl: 1.25rem;
+    --radius-3xl: 1.5rem;
+    --radius-icon: 30%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(17, 28, 30, 0.06);
+    --shadow-md: 0 8px 24px -8px rgba(17, 28, 30, 0.14);
+    --shadow-pill-brand: inset 0 0 0 1.5px var(--brand-ring);
+
+    /* Typography */
+    --font-display: "Literata", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono:
+      "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Motion */
+    --kz-turn: 1.2s;
+    --kz-draw: 1.8s;
+    --kz-ease: cubic-bezier(0.6, 0, 0.3, 1);
+    --kz-delay: 300ms;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    /* Semantic colours — Dark ("Обсидиан") */
+    --background: #0e1113;
+    --foreground: #f5f6f7;
+    --card: #151a1d;
+    --card-foreground: #f5f6f7;
+    --popover: #151a1d;
+    --popover-foreground: #f5f6f7;
+    --primary: #f5f6f7;
+    --primary-foreground: #0e1113;
+    --secondary: #1c2327;
+    --secondary-foreground: #f5f6f7;
+    --muted: #151a1d;
+    --muted-foreground: #8c9a9e;
+    --accent: #1c2327;
+    --accent-foreground: #f5f6f7;
+    --destructive: #fb7185;
+    --destructive-foreground: #0e1113;
+    --border: #252e33;
+    --input: #5c7075;
+    --ring: #2dd4bf;
+    --brand: #e05246;
+    --brand-foreground: #0e1113;
+    --brand-ring: #f4a59d;
+    --turquoise: #2dd4bf;
+    --turquoise-soft: rgba(45, 212, 191, 0.12);
+    --link: #2dd4bf;
+    --surface-strong: #1c2327;
+    --status-ready: #34d399;
+    --status-ready-bg: rgba(52, 211, 153, 0.14);
+    --status-warning: #fbbf24;
+    --status-warning-bg: rgba(251, 191, 36, 0.14);
+    --status-error: #fb7185;
+    --status-error-bg: rgba(251, 113, 133, 0.14);
+    --contrast-band: #0c1618;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      color-scheme: dark;
+      --background: #0e1113;
+      --foreground: #f5f6f7;
+      --card: #151a1d;
+      --card-foreground: #f5f6f7;
+      --popover: #151a1d;
+      --popover-foreground: #f5f6f7;
+      --primary: #f5f6f7;
+      --primary-foreground: #0e1113;
+      --secondary: #1c2327;
+      --secondary-foreground: #f5f6f7;
+      --muted: #151a1d;
+      --muted-foreground: #8c9a9e;
+      --accent: #1c2327;
+      --accent-foreground: #f5f6f7;
+      --destructive: #fb7185;
+      --destructive-foreground: #0e1113;
+      --border: #252e33;
+      --input: #5c7075;
+      --ring: #2dd4bf;
+      --brand: #e05246;
+      --brand-foreground: #0e1113;
+      --brand-ring: #f4a59d;
+      --turquoise: #2dd4bf;
+      --turquoise-soft: rgba(45, 212, 191, 0.12);
+      --link: #2dd4bf;
+      --surface-strong: #1c2327;
+      --status-ready: #34d399;
+      --status-ready-bg: rgba(52, 211, 153, 0.14);
+      --status-warning: #fbbf24;
+      --status-warning-bg: rgba(251, 191, 36, 0.14);
+      --status-error: #fb7185;
+      --status-error-bg: rgba(251, 113, 133, 0.14);
+      --contrast-band: #0c1618;
+    }
+  }
+}
+
+@keyframes kz-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kz-draw-1 {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  30%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes kz-draw-2 {
+  0%,
+  20% {
+    stroke-dashoffset: 100;
+  }
+  65%,
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes kz-draw-a {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  15%,
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes kz-draw-b {
+  0%,
+  12% {
+    stroke-dashoffset: 100;
+  }
+  42%,
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes kz-draw-c {
+  0%,
+  30% {
+    stroke-dashoffset: 100;
+  }
+  66%,
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes kz-bar-v {
+  from {
+    --v: 6;
+  }
+  to {
+    --v: 100;
+  }
+}
+
+@keyframes kz-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.15;
+  }
+}

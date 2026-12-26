@@ -1,6 +1,8 @@
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cx } from "../lib/cx"
+
+import "./spinner.css"
 
 type SpinnerSize = "sm" | "md" | "lg"
 
@@ -23,17 +25,9 @@ const PATHS: Record<SpinnerSize, { viewBox: string; d: string }> = {
   }
 }
 
-/** sm follows the text (at least 16px), for text and buttons; md 24px, lg 40px. */
-const SIZES: Record<SpinnerSize, string> = {
-  sm: cn("size-[1em] min-h-4 min-w-4 stroke-7"),
-  md: cn("size-6 stroke-6"),
-  lg: cn("size-10 stroke-6")
-}
-
 /**
- * A short wait of unknown length (1–10s). It appears only after 300 ms; in
- * a button it takes the button's text colour. With reduced motion it still
- * waits, but doesn't turn.
+ * A short wait of unknown length (1–10s). Appears after 300 ms by default;
+ * inside a `.kz-btn` it inherits the button's text colour.
  */
 function Spinner({
   className,
@@ -53,19 +47,12 @@ function Spinner({
   return (
     <svg
       data-slot="spinner"
+      data-size={size}
+      data-delayed={delayed ? "true" : undefined}
       viewBox={viewBox}
       role="img"
       aria-label={label}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={cn(
-        "fill-none stroke-current text-turquoise in-data-[slot=button]:text-inherit",
-        SIZES[size],
-        delayed
-          ? "animate-kz-appear-spin motion-reduce:animate-kz-appear"
-          : "animate-kz-spin motion-reduce:animate-none",
-        className
-      )}
+      className={cx("kz-spinner", className)}
       {...props}
     >
       <path d={d} />
@@ -73,4 +60,4 @@ function Spinner({
   )
 }
 
-export { Spinner }
+export { Spinner, type SpinnerSize }

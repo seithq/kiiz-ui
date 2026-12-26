@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cx } from "../lib/cx"
 
 import "./brand-logo.css"
 
@@ -39,7 +39,7 @@ function BrandMark({
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      className={cn("kz-brand-mark", className)}
+      className={cx("kz-brand-mark", className)}
       {...props}
     >
       <rect width="100" height="100" rx="30" fill="#C42E25" />
@@ -84,7 +84,7 @@ function BrandLogo({
 }) {
   if (markOnly) {
     return (
-      <span data-slot="brand-logo" className={cn("kz-brand", className)} {...props}>
+      <span data-slot="brand-logo" className={cx("kz-brand", className)} {...props}>
         <BrandMark size={size} label={label} />
       </span>
     )
@@ -96,7 +96,7 @@ function BrandLogo({
       data-size={size}
       role="img"
       aria-label={label}
-      className={cn("kz-brand", className)}
+      className={cx("kz-brand", className)}
       {...props}
     >
       <BrandMark size={size} />

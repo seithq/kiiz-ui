@@ -46,8 +46,8 @@ jobs:
       - name: Format, lint & type-check
         run: pnpm exec vp check
 
-      # shadcn build writes the registry to public/r; vp build copies it into
-      # dist/r with the preview site.
+      # bundle-css writes standalone CSS into public/; vp build copies it into
+      # dist/ alongside the preview site.
       - name: Build
         run: pnpm run build
 

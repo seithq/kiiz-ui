@@ -1,0 +1,54 @@
+@layer components {
+  .kz-loader {
+    display: block;
+    height: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--turquoise);
+
+    &[data-variant="horn"] {
+      width: 3rem;
+    }
+
+    &[data-variant="cloud"] {
+      width: 7.5rem;
+    }
+
+    &[data-delayed="true"] {
+      animation: kz-appear 150ms var(--kz-delay, 300ms) both;
+    }
+  }
+
+  .kz-loader-stem {
+    animation: kz-draw-1 var(--kz-draw, 1.8s) var(--kz-ease) infinite;
+  }
+
+  .kz-loader-arm {
+    animation: kz-draw-2 var(--kz-draw, 1.8s) var(--kz-ease) infinite;
+  }
+
+  .kz-loader-c1 {
+    animation: kz-draw-a calc(var(--kz-draw, 1.8s) * 4 / 3) var(--kz-ease) infinite;
+  }
+
+  .kz-loader-c2 {
+    animation: kz-draw-b calc(var(--kz-draw, 1.8s) * 4 / 3) var(--kz-ease) infinite;
+  }
+
+  .kz-loader-c3 {
+    animation: kz-draw-c calc(var(--kz-draw, 1.8s) * 4 / 3) var(--kz-ease) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kz-loader-stem,
+    .kz-loader-arm,
+    .kz-loader-c1,
+    .kz-loader-c2,
+    .kz-loader-c3 {
+      animation: none;
+    }
+  }
+}
