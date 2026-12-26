@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cx } from "../lib/cx"
 
 import "./status-badge.css"
 
@@ -13,7 +13,7 @@ function statusBadgeVariants({
   tone?: StatusTone
   className?: string
 } = {}) {
-  return cn("kz-badge", tone !== "neutral" && `kz-badge--${tone}`, className)
+  return cx("kz-badge", tone !== "neutral" && `kz-badge--${tone}`, className)
 }
 
 function StatusIndicator({ tone }: { tone: StatusTone }) {

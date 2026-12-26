@@ -13,28 +13,30 @@ import {
 import type { ReactNode } from "react"
 import { useState } from "react"
 
-import { BrandLogo, BrandMark } from "@/registry/new-york/ui/brand-logo"
-import { Button } from "@/registry/new-york/ui/button"
-import { DeployProgress } from "@/registry/new-york/ui/deploy-progress"
-import { Loader } from "@/registry/new-york/ui/loader"
-import { Spinner } from "@/registry/new-york/ui/spinner"
-import { StatusBadge } from "@/registry/new-york/ui/status-badge"
+import "./app.css"
 import {
+  BrandLogo,
+  BrandMark,
+  Button,
+  DeployProgress,
+  Loader,
+  Spinner,
+  StatusBadge,
   SurfaceCard,
   SurfaceCardContent,
   SurfaceCardDescription,
   SurfaceCardFooter,
   SurfaceCardHeader,
-  SurfaceCardTitle
-} from "@/registry/new-york/ui/surface-card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/new-york/ui/tabs"
-
-import "./app.css"
+  SurfaceCardTitle,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger
+} from "./index"
 import { applyThemeChoice, type ThemeChoice } from "./main"
 
-const registryConfig = `"registries": {
-  "@kiiz": "https://ui.kiiz.cloud/r/{name}.json"
-}`
+const installSnippet = `import "@seithq/kiiz-ui/kiiz.css"
+import { BrandLogo, Button, StatusBadge, Tabs } from "@seithq/kiiz-ui"`
 
 const swatches = [
   { token: "var(--background)", label: "background" },
@@ -48,7 +50,14 @@ const swatches = [
   { token: "var(--destructive)", label: "destructive" }
 ]
 
-const typeStyles = ["text-h1", "text-h2", "text-h3", "text-body-lg", "text-body", "text-small"]
+const typeStyles = [
+  { cls: "kz-h1", label: ".kz-h1" },
+  { cls: "kz-h2", label: ".kz-h2" },
+  { cls: "kz-h3", label: ".kz-h3" },
+  { cls: "kz-body-lg", label: ".kz-body-lg" },
+  { cls: "kz-body", label: ".kz-body" },
+  { cls: "kz-small", label: ".kz-small" }
+]
 
 function Code({ children }: { children: string }) {
   return (
@@ -58,7 +67,17 @@ function Code({ children }: { children: string }) {
   )
 }
 
-function Item({ name, summary, children }: { name: string; summary: string; children: ReactNode }) {
+function Item({
+  name,
+  summary,
+  usage,
+  children
+}: {
+  name: string
+  summary: string
+  usage: string
+  children: ReactNode
+}) {
   return (
     <section className="preview-item">
       <header>
@@ -68,7 +87,7 @@ function Item({ name, summary, children }: { name: string; summary: string; chil
       <SurfaceCard>
         <SurfaceCardContent>{children}</SurfaceCardContent>
       </SurfaceCard>
-      <Code>{`pnpm dlx shadcn@latest add @kiiz/${name}`}</Code>
+      <Code>{usage}</Code>
     </section>
   )
 }
@@ -117,23 +136,20 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
               Kiiz UI, <em>Бирюза × Орнамент</em>
             </h1>
             <p>
-              Единые дизайн-токены (90 % нейтрали · 8 % бирюза · 2 % орнаментальный красный), чистый
-              современный CSS в{" "}
-              <a href="/kiiz.css" className="preview-inline-code">
-                /kiiz.css
-              </a>{" "}
-              и реестр компонентов без utility-мусора.
+              Единая дизайн-система на чистом современном CSS (90 % нейтрали · 8 % бирюза · 2 %
+              орнаментальный красный): без Tailwind, без registry и без utility-мусора.
             </p>
           </div>
 
-          <Code>{registryConfig}</Code>
+          <Code>{installSnippet}</Code>
         </div>
       </header>
 
       <main className="preview-container preview-main">
         <Item
-          name="theme"
+          name="tokens"
           summary="Токены светлой темы и обсидиана, типографика Literata / Inter / JetBrains Mono и чистые CSS-сборки /tokens.css и /kiiz.css."
+          usage='@import "@seithq/kiiz-ui/tokens.css";'
         >
           <div className="preview-stack">
             <div className="preview-swatches">
@@ -146,34 +162,31 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
             </div>
 
             <div className="preview-type-scale">
-              <p className="font-display text-h1">
-                font-display: Задеплой одной командой,{" "}
-                <em className="text-turquoise italic">от кода до запуска</em>
+              <p className="preview-display-sample">
+                .kz-display: Задеплой одной командой, <em>от кода до запуска</em>
               </p>
-              {typeStyles.map((style) => (
-                <p key={style} className={style}>
-                  {style}: Деплой завершён · <span className="kz-tabular">0,5 vCPU · 512 МБ</span>
+              {typeStyles.map(({ cls, label }) => (
+                <p key={cls} className={cls}>
+                  {label}: Деплой завершён · <span className="kz-tabular">0,5 vCPU · 512 МБ</span>
                 </p>
               ))}
-              <p className="preview-inline-code preview-muted">
-                text-code: kiiz deploy --runtime go
-              </p>
+              <p className="kz-code preview-muted">.kz-code: kiiz deploy --runtime go</p>
             </div>
 
             <p className="preview-muted">
-              Для проектов без Tailwind подключайте{" "}
-              <a href="/kiiz.css" className="preview-inline-code">
+              Статические бандлы без сборщика:{" "}
+              <a href="/kiiz.css" className="kz-code">
                 /kiiz.css
-              </a>{" "}
-              (или раздельно{" "}
-              <a href="/tokens.css" className="preview-inline-code">
+              </a>
+              ,{" "}
+              <a href="/tokens.css" className="kz-code">
                 /tokens.css
               </a>{" "}
               и{" "}
-              <a href="/components.css" className="preview-inline-code">
+              <a href="/components.css" className="kz-code">
                 /components.css
               </a>
-              ).
+              .
             </p>
           </div>
         </Item>
@@ -181,6 +194,7 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
         <Item
           name="brand-logo"
           summary="Плитка A4 (белый Мүйіз на орнаментально-красной плитке rx 30) и горизонтальный логотип с запечённой векторной типографикой Fraunces Soft."
+          usage='import { BrandLogo, BrandMark } from "@seithq/kiiz-ui"'
         >
           <div className="preview-row preview-row--spacious">
             <figure className="preview-figure">
@@ -209,6 +223,7 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
         <Item
           name="button"
           summary="Единые кнопки-пилюли на чистом CSS (.kz-btn): монохромный primary в консоли, мягкий малиновый destructive и тактильный brand-акцент на лендинге."
+          usage='<button class="kz-btn kz-btn--brand kz-btn--lg">Начать бесплатно</button>'
         >
           <div className="preview-stack">
             <div className="preview-row">
@@ -237,12 +252,13 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
         <Item
           name="status-badge"
           summary="Семантические бейджи (.kz-badge) со стеклянным ободком и живыми индикаторами: ореол, мини-Шимай на сборке, ромб Тұмар, крестик и пунктир для «Скоро»."
+          usage='<StatusBadge tone="ready">Готова</StatusBadge>'
         >
           <div className="preview-row">
             <StatusBadge tone="ready">Готова</StatusBadge>
             <StatusBadge tone="ready">Подключён</StatusBadge>
             <StatusBadge tone="warning">Сборка</StatusBadge>
-            <StatusBadge tone="info" className="preview-inline-code">
+            <StatusBadge tone="info" className="kz-code">
               Go 1.24
             </StatusBadge>
             <StatusBadge tone="error">Ошибка сборки</StatusBadge>
@@ -253,6 +269,7 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
         <Item
           name="surface-card"
           summary="Семантические карточки (<article class='kz-card'>) с тонкими границами для консоли и лёгким верхним переливом для лендинга."
+          usage='<SurfaceCard glow="turquoise" density="editorial">…</SurfaceCard>'
         >
           <div className="preview-cards-grid">
             <SurfaceCard glow="turquoise" density="editorial">
@@ -281,7 +298,7 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
                 <StatusBadge tone="ready">Готова</StatusBadge>
               </SurfaceCardHeader>
               <SurfaceCardFooter>
-                <span className="preview-inline-code">shortener-kv</span>
+                <span className="kz-code">shortener-kv</span>
                 <Button variant="outline" size="sm">
                   Открыть
                 </Button>
@@ -293,6 +310,7 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
         <Item
           name="tabs"
           summary="Объёмная плавающая капсула в треке (.kz-tabs) с бирюзовыми иконками, счётчиками и клавиатурной навигацией."
+          usage='<Tabs defaultValue="deploys"><TabsList>…</TabsList></Tabs>'
         >
           <Tabs defaultValue="deploys">
             <TabsList aria-label="Разделы приложения">
@@ -314,8 +332,8 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
             </TabsList>
             <TabsContent value="overview">
               <p className="preview-muted">
-                Процессы <code className="preview-inline-code">web 1/1</code>,{" "}
-                <code className="preview-inline-code">worker 1/1</code> и задачи планировщика.
+                Процессы <code className="kz-code">web 1/1</code>,{" "}
+                <code className="kz-code">worker 1/1</code> и задачи планировщика.
               </p>
             </TabsContent>
             <TabsContent value="deploys">
@@ -340,6 +358,7 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
         <Item
           name="spinner"
           summary="Бирюзовый завиток орнамента Шимай для короткого ожидания; внутри кнопки наследует её цвет."
+          usage='<Spinner size="md" />'
         >
           <div className="preview-row preview-row--spacious">
             <Spinner delayed={false} />
@@ -355,14 +374,22 @@ export default function App({ initialTheme }: { initialTheme: ThemeChoice }) {
           </div>
         </Item>
 
-        <Item name="loader" summary="Отрисовка орнамента для первой загрузки раздела или страницы.">
+        <Item
+          name="loader"
+          summary="Отрисовка орнамента для первой загрузки раздела или страницы."
+          usage='<Loader variant="cloud" />'
+        >
           <div className="preview-row preview-row--spacious">
             <Loader delayed={false} />
             <Loader variant="cloud" delayed={false} />
           </div>
         </Item>
 
-        <Item name="deploy-progress" summary="Прогресс деплоя: бирюзовые шаги и рулон войлока.">
+        <Item
+          name="deploy-progress"
+          summary="Прогресс деплоя: бирюзовые шаги и рулон войлока на нативном CSS @property --v."
+          usage='<DeployProgress variant="bar" value={65} />'
+        >
           <div className="preview-stack">
             <div className="preview-progress-row">
               <div className="preview-progress-item">

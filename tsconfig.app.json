@@ -16,19 +16,11 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* Components import "@/lib/utils" as they will in the app that installs
-       them; here that's the registry's own utils. Keep in step with
-       tsconfig.json and vite.config.ts. */
-    "paths": {
-      "@/lib/*": ["./registry/new-york/lib/*"],
-      "@/*": ["./*"]
-    },
-
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "registry"]
+  "include": ["src"]
 }

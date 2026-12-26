@@ -1,0 +1,100 @@
+@layer components {
+  .kz-progress-steps {
+    display: block;
+    width: var(--kz-steps-width);
+    height: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--turquoise);
+  }
+
+  .kz-progress-link {
+    stroke-width: 2;
+    stroke: var(--surface-strong);
+
+    &[data-done="true"] {
+      stroke: var(--turquoise);
+    }
+  }
+
+  .kz-progress-curl {
+    stroke: var(--surface-strong);
+
+    &[data-state="done"] {
+      stroke: var(--turquoise);
+    }
+
+    &[data-state="active"] {
+      stroke: var(--turquoise);
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: kz-spin var(--kz-turn, 1.2s) linear infinite;
+    }
+
+    &[data-state="failed"] {
+      stroke: var(--destructive);
+    }
+  }
+
+  .kz-progress-bar {
+    display: block;
+    width: 10rem;
+    height: 1.375rem;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--turquoise);
+    transition: --v 0.4s var(--kz-ease);
+
+    &[data-failed="true"] {
+      color: var(--destructive);
+    }
+
+    &[data-indeterminate="true"] {
+      animation: kz-bar-v calc(var(--kz-turn, 1.2s) * 2.5) var(--kz-ease) infinite alternate;
+    }
+  }
+
+  .kz-progress-track {
+    stroke: var(--surface-strong);
+  }
+
+  .kz-bar-fill {
+    stroke-dasharray: var(--v, 0) 100;
+  }
+
+  .kz-bar-roll {
+    display: none;
+  }
+
+  @supports (scale: sqrt(4)) {
+    .kz-bar-roll {
+      display: inline;
+      --u: sqrt(calc(1 - var(--v, 0) / 100));
+      stroke-dasharray: calc(100 - var(--v, 0)) 100;
+      transform: translate(calc(2px + var(--v, 0) * 1.56px), calc(20px - 8.4px * var(--u)))
+        rotate(calc(90deg - 720deg * var(--u)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kz-progress-curl[data-state="active"] {
+      animation: none;
+    }
+
+    .kz-progress-bar {
+      transition: none;
+
+      &[data-indeterminate="true"] {
+        animation: none;
+        --v: 50;
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+@layer components {
+  .kz-spinner {
+    display: inline-block;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--turquoise);
+    animation: kz-spin var(--kz-turn, 1.2s) linear infinite;
+
+    &[data-delayed="true"] {
+      animation:
+        kz-appear 150ms var(--kz-delay, 300ms) both,
+        kz-spin var(--kz-turn, 1.2s) linear infinite;
+    }
+
+    &[data-size="sm"] {
+      width: 1em;
+      height: 1em;
+      min-width: 1rem;
+      min-height: 1rem;
+      stroke-width: 7;
+    }
+
+    &[data-size="md"] {
+      width: 1.5rem;
+      height: 1.5rem;
+      stroke-width: 6;
+    }
+
+    &[data-size="lg"] {
+      width: 2.5rem;
+      height: 2.5rem;
+      stroke-width: 6;
+    }
+
+    .kz-btn & {
+      color: inherit;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kz-spinner {
+      animation: none;
+
+      &[data-delayed="true"] {
+        animation: kz-appear 150ms var(--kz-delay, 300ms) both;
+      }
+    }
+  }
+}

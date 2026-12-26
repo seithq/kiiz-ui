@@ -26,8 +26,7 @@ dist
 mise.local.toml
 .env*
 
-# The registry's JSON and standalone pure-CSS bundles, built in CI
-/public/r
+# Standalone flattened CSS bundles, built for Cloudflare Pages in CI
 /public/tokens.css
 /public/components.css
 /public/kiiz.css

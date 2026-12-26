@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cx } from "../lib/cx"
 
 import "./tabs.css"
 
@@ -58,7 +58,7 @@ function Tabs({
     <TabsContext.Provider
       value={{ baseId, value, onValueChange: handleValueChange, activationMode }}
     >
-      <div data-slot="tabs" className={cn("kz-tabs", className)} {...props} />
+      <div data-slot="tabs" className={cx("kz-tabs", className)} {...props} />
     </TabsContext.Provider>
   )
 }
@@ -118,7 +118,7 @@ function TabsList({
       role="tablist"
       aria-orientation="horizontal"
       onKeyDown={handleKeyDown}
-      className={cn("kz-tabs-list", className)}
+      className={cx("kz-tabs-list", className)}
       {...props}
     />
   )
@@ -156,7 +156,7 @@ function TabsTrigger({
           event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })
         }
       }}
-      className={cn("kz-tabs-trigger", className)}
+      className={cx("kz-tabs-trigger", className)}
       {...props}
     >
       {children}
@@ -186,7 +186,7 @@ function TabsContent({
       tabIndex={selected ? 0 : undefined}
       {...props}
     >
-      <div className={cn("kz-tabs-panel", className)}>{children}</div>
+      <div className={cx("kz-tabs-panel", className)}>{children}</div>
     </div>
   )
 }

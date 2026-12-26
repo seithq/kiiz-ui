@@ -13,7 +13,7 @@ description = "Run the preview site with Vite"
 run = "pnpm run dev"
 
 [tasks.build]
-description = "Build the registry into public/r, then the preview site with it into dist"
+description = "Bundle standalone CSS into public/ and build the preview site into dist"
 run = "pnpm run build"
 
 [tasks.check]
